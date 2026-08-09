@@ -120,5 +120,10 @@
     "socials": {
       "website": "https://ozu.studio"
     }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.ozu.studio"
+    }
   }
 }
