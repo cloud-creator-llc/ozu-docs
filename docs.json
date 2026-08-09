@@ -1,37 +1,99 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Ozu",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#C4B5A0",
+    "light": "#E8DCC8",
+    "dark": "#8A7B66"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "groups": [
       {
-        "group": "Getting Started",
+        "group": "Start here",
+        "pages": ["index", "quickstart", "user/getting-started"]
+      },
+      {
+        "group": "Concepts",
         "pages": [
-          "index",
-          "quickstart"
+          "user/concepts/pipeline-and-nodes",
+          "user/concepts/scene-shot-beat",
+          "user/concepts/frames-and-animatics",
+          "user/concepts/credits"
         ]
+      },
+      {
+        "group": "Script",
+        "pages": [
+          "user/script/writing-your-script",
+          "user/script/ozu-consult",
+          "user/script/analysis-results"
+        ]
+      },
+      {
+        "group": "Assets",
+        "pages": [
+          "user/assets/actors-and-wardrobe",
+          "user/assets/props",
+          "user/assets/sets",
+          "user/assets/director-review-board",
+          "user/assets/camera-view",
+          "user/asset-library/organization"
+        ]
+      },
+      {
+        "group": "Storyboard",
+        "pages": [
+          "user/storyboard/generating-frames",
+          "user/storyboard/regenerating-frames",
+          "user/storyboard/reframing-beats"
+        ]
+      },
+      {
+        "group": "Audio",
+        "pages": [
+          "user/audio-and-music/audio-node",
+          "user/audio-and-music/song-node"
+        ]
+      },
+      {
+        "group": "Timeline",
+        "pages": [
+          "user/timeline/editor-overview",
+          "user/timeline/tracks",
+          "user/timeline/playback-controls",
+          "user/timeline/captions-and-markers",
+          "user/timeline/color-and-effects"
+        ]
+      },
+      {
+        "group": "Export",
+        "pages": ["user/export/export-formats"]
+      },
+      {
+        "group": "Prompt techniques",
+        "pages": [
+          "user/prompt-techniques/image-prompts",
+          "user/prompt-techniques/video-prompts",
+          "user/prompt-techniques/voice-prompts",
+          "user/prompt-techniques/music-prompts"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "user/troubleshooting/faq",
+          "user/troubleshooting/generation-failed",
+          "user/troubleshooting/safety-blocks",
+          "user/troubleshooting/credits-and-quotas"
+        ]
+      },
+      {
+        "group": "About",
+        "pages": ["about/studio", "about/philosophy", "about/how-it-works", "dev/index"]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
@@ -41,32 +103,22 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@ozu.studio"
+      },
+      {
+        "label": "Legal",
+        "href": "https://ozu.studio/legal/terms"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Log in",
+      "href": "https://app.ozu.studio"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "website": "https://ozu.studio"
     }
   }
 }
