@@ -61,9 +61,11 @@ When you generate a frame, the Storyboard Node assembles its prompt from every p
 
 Frames render in parallel — Ozu doesn't wait for beat 1 to finish before starting beat 2. A ten-beat scene usually takes about as long as a three-beat one, give or take.
 
-<Aside type="tip" title="Progress is shown per-frame">
+<Tip>
+**Progress is shown per-frame**
+
 Each beat has its own status indicator while the scene is generating. If one frame fails, the others keep going — only the failed one needs attention.
-</Aside>
+</Tip>
 
 ## After generation
 
@@ -83,9 +85,11 @@ Once frames exist, you have three kinds of moves:
 
 Frames in the active sequence flow forward to the Timeline in beat order. Binned frames stay in the project's asset bin so you can drag them back if you change your mind.
 
-<Aside type="caution" title="Reshot an asset if the problem is the character or set">
+<Warning>
+**Reshot an asset if the problem is the character or set**
+
 If you're regenerating the same beat over and over because a character looks wrong, the problem isn't the frame — it's the asset. Reshot the Actor (or Prop, or Set), then regenerate. The frame will inherit the fixed asset automatically. See [Actors and Wardrobe](/user/assets/actors-and-wardrobe/).
-</Aside>
+</Warning>
 
 ## Credits and failures
 

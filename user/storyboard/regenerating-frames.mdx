@@ -46,9 +46,11 @@ A single-frame regenerate is a clean re-roll. Same inputs, different output. It'
 
 Batch regeneration is the right tool after a structural change that affects the whole scene — you changed the Set, adjusted every shot's lens, or rewrote the shot list. Running frame-by-frame in that case is slow; running the scene at once matches your intent.
 
-<Aside type="caution" title="Batch regeneration costs credits per frame">
+<Warning>
+**Batch regeneration costs credits per frame**
+
 Running a batch regenerate on a ten-beat scene runs ten generations. Credits are **held** per frame when the job starts and **released** if that frame fails. Only successful frames are charged.
-</Aside>
+</Warning>
 
 ## Regenerate vs. reshot
 
@@ -65,9 +67,11 @@ This is the most important distinction in the storyboard:
 
 If you keep regenerating the same beat because the actor's face looks wrong, you're treating a symptom. The cause is the Actor. Reshot the Actor, then regenerate the beat. The frame will inherit the fixed Actor and render correctly in one pass.
 
-<Aside type="tip" title="Heuristic: one bad frame or one bad asset?">
+<Tip>
+**Heuristic: one bad frame or one bad asset?**
+
 If only one frame looks wrong, regenerate that frame. If the same character looks wrong across many frames, reshot the Actor. Match the scope of the fix to the scope of the problem.
-</Aside>
+</Tip>
 
 ## Iterate purposefully
 

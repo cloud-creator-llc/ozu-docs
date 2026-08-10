@@ -41,9 +41,11 @@ Reframing is for composition. If the **content** of the frame is wrong — the a
 6. **The new frame propagates.** Timeline clips pick up the new image, the Asset Library updates, and downstream exports use the reframed version.
 
 
-<Aside type="tip" title="The crop is an intent, not a pixel trim">
+<Tip>
+**The crop is an intent, not a pixel trim**
+
 Ozu doesn't literally cut pixels from the old image. It uses your rectangle to tell the model "re-shoot this beat at this framing" and generates a fresh image. Expect the new frame to look like a recomposed shot — lighting and actor position may shift slightly.
-</Aside>
+</Tip>
 
 ## Iterate before the Timeline
 
@@ -65,9 +67,11 @@ The Storyboard is the right place to iterate on framing. Once a frame lands on t
 - **Reframe one beat at a time before settling on a look.** Once you like a framing, it's easy to apply the same intent to adjacent beats.
 - **Don't reframe to fix an asset.** A reframe won't rescue a bad Actor design. Reshot the Actor, then reframe if you still want a tighter composition.
 
-<Aside type="caution" title="Reframes consume credits">
+<Warning>
+**Reframes consume credits**
+
 Every reframe runs a fresh image generation, so it costs credits the same as a new frame. Iterate with intent. Credits are **held** at the start and **released** if generation fails — you're only charged for successful reframes.
-</Aside>
+</Warning>
 
 ## Related
 

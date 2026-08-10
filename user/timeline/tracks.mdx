@@ -68,15 +68,19 @@ Select a clip, open the Inspector, and apply effects from there. [More on color 
 
 The Timeline distinguishes between two states:
 
-<Aside type="note" title="Auto-insert mode (default)">
-When the Timeline hasn't been edited yet, new beats from upstream — including secondary beats added in the Storyboard Node — automatically appear on the correct track in the correct position. The Timeline treats itself as a live reflection of the pipeline.
-</Aside>
+<Note>
+**Auto-insert mode (default)**
 
-<Aside type="caution" title="Manual-edit mode">
+When the Timeline hasn't been edited yet, new beats from upstream — including secondary beats added in the Storyboard Node — automatically appear on the correct track in the correct position. The Timeline treats itself as a live reflection of the pipeline.
+</Note>
+
+<Warning>
+**Manual-edit mode**
+
 Once you manually edit the timeline — drag a clip, trim a duration, change a transition — the Timeline stops auto-inserting new secondary beats. They instead land in an **Unplaced Bin** in the Asset Bin, waiting for you to drag them onto a track.
 
 This prevents new upstream beats from disrupting an edit you've already fine-tuned. You regain full control over what goes where.
-</Aside>
+</Warning>
 
 To reset to auto-insert mode, clear the timeline and let it re-populate from the connected storyboard.
 

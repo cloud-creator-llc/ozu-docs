@@ -37,9 +37,11 @@ Wardrobe Variants are alternate looks for an Actor — same face, same identity,
 
 Each variant is a child of the Hero Look. It inherits the character's identity and then specifies the difference — which clothes, which condition, which era. The storyboard will pick the right variant based on the beat's context, or you can specify one manually.
 
-<Aside type="tip" title="Describe the change, not the whole character">
+<Tip>
+**Describe the change, not the whole character**
+
 When writing a variant description, don't re-describe the face or build — those are carried from the Hero Look. Write only what's different: "Black tux, bow tie, clean-shaven." Ozu handles the rest.
-</Aside>
+</Tip>
 
 ## Approve, reject, reshot
 
@@ -51,9 +53,11 @@ Every Actor image — Hero Look or variant — moves through three states:
 
 To **reshot**, open the Actor Node and generate again. A reshot **rebuilds** every downstream storyboard frame that used this actor — that's the point. It's how you fix a character design globally without touching 50 frames by hand.
 
-<Aside type="caution" title="Reshot is not the same as regenerate">
+<Warning>
+**Reshot is not the same as regenerate**
+
 **Regenerating** a single frame re-rolls that one image with the same actor. **Reshooting** the actor reruns every frame that uses it. Use regenerate for a bad frame; use reshot for a bad character.
-</Aside>
+</Warning>
 
 ## Tips for consistent actors
 
