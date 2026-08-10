@@ -1,57 +1,57 @@
 ---
 title: "Actors and Wardrobe"
-description: "Hero looks, wardrobe variants, and how actor identity stays consistent across every frame."
+description: "Hero looks, wardrobe variants, and how cast identity stays consistent across every frame."
 ---
 
-An **Actor** is one of three asset types in Ozu, alongside **Props** and **Sets**. Each Actor has a **Hero Look** — the canonical image of the character — and optional **Wardrobe Variants** for scenes where the character appears in a different outfit, time period, or state.
+An **Actor** is one of three look types in Ozu, alongside **Props** and **Sets**. Each Actor has a **Hero Look** — the canonical image of the character — and optional **Wardrobe Variants** for scenes where they change outfit, era, or state.
 
-Getting the Hero Look right is the single highest-leverage thing you can do for frame consistency. Once it's locked, every storyboard frame that features this character will reference back to it.
+Getting the Hero Look right is the highest-leverage consistency move you can make. Once it’s locked at **Director Review Board**, every storyboard frame that features this character references back to it.
 
 ## The Hero Look
 
-The Hero Look is your actor's default appearance — the version of the character Ozu uses unless you tell it otherwise. It captures face, build, signature clothing, and overall presence in a single canonical image.
+The Hero Look is the default appearance — face, build, signature clothing, overall presence — unless a variant applies.
 
-1. **Open the Actor Node.** Every named character in your script gets one automatically after Script Node analysis. The node sits on the Flow canvas next to your Props and Sets.
+1. **Open the actor** after **Script Breakdown** has listed the cast (you’ll refine looks before or during DRB).
 
-2. **Describe the character.** Physical features first (age, build, hair, eyes, skin), then signature clothing, then anything else that defines how this person reads on screen. Be explicit — Ozu's AI fills gaps, and the less you leave blank, the more consistent the result.
+2. **Describe the character.** Physical features first (age, build, hair, eyes, skin), then signature clothing, then anything else that defines how they read on screen. Be explicit — Ozu fills gaps, and blanks become drift.
 
-3. **Pick a style and aspect ratio.** Style shapes the overall look (photoreal, stylized, illustrated). Aspect ratio typically inherits from your project but can be overridden per asset.
+3. **Pick style** when offered (photoreal, stylized, illustrated). Aspect ratio usually inherits from the project.
 
-4. **Generate.** The Hero Look renders in a few seconds. If it's close but not right, adjust the description and **reshot** — the older versions stay in the node's history.
+4. **Generate.** If it’s close but not right, adjust the description and **reshot** — older versions stay in history.
 
-5. **Approve.** When the Hero Look is locked, mark it approved so it can pass through the [Director Review Board](/user/assets/director-review-board/).
+5. **Approve at Director Review Board** so Storyboard can use the look.
 
 
 ## Wardrobe Variants
 
-Wardrobe Variants are alternate looks for an Actor — same face, same identity, different presentation. Use them when a character changes clothes, ages, gets wet, bleeds, goes formal, or does anything else that materially alters appearance across scenes.
+Variants are alternate presentations — same face and identity, different clothes or condition. Use them when a character changes wardrobe, ages, gets wet, goes formal, or otherwise shifts appearance across scenes.
 
 <Columns cols={2}>
   <Card title="When to use a variant">
-    A tuxedo for the ballroom scene. A bandaged version for after the fight. A high-school flashback. A rain-soaked version for the third act.
+    Tuxedo for the ballroom. Bandaged after the fight. High-school flashback. Rain-soaked third act.
   </Card>
-  <Card title="When to stick with the Hero Look">
-    Small lighting or mood shifts. A slightly different angle. Ordinary scene-to-scene continuity. The Hero Look already carries these.
+  <Card title="When the Hero Look is enough">
+    Small lighting or mood shifts. Ordinary scene-to-scene continuity. The Hero Look already carries those.
   </Card>
 </Columns>
 
-Each variant is a child of the Hero Look. It inherits the character's identity and then specifies the difference — which clothes, which condition, which era. The storyboard will pick the right variant based on the beat's context, or you can specify one manually.
+Each variant inherits identity from the Hero Look and specifies only the difference. Storyboard picks the right variant from beat context when it can, or you assign one.
 
 <Tip>
 **Describe the change, not the whole character**
 
-When writing a variant description, don't re-describe the face or build — those are carried from the Hero Look. Write only what's different: "Black tux, bow tie, clean-shaven." Ozu handles the rest.
+Don’t re-describe face and build on a variant. Write what’s different: “Black tux, bow tie, clean-shaven.” Ozu handles the rest.
 </Tip>
 
 ## Approve, reject, reshot
 
-Every Actor image — Hero Look or variant — moves through three states:
+Every actor image — hero or variant — moves through:
 
-- **Pending** — just generated, awaiting review.
-- **Approved** — locked in. Downstream frames will reference this image.
-- **Rejected** — blocked from use. The node needs a new generation before the pipeline can continue.
+- **Pending** — generated, awaiting review.
+- **Approved** — locked; downstream frames may reference it.
+- **Rejected** — blocked until you generate again and re-approve.
 
-To **reshot**, open the Actor Node and generate again. A reshot **rebuilds** every downstream storyboard frame that used this actor — that's the point. It's how you fix a character design globally without touching 50 frames by hand.
+**Reshot** regenerates the look. It **rebuilds** every storyboard frame that used that actor on the next Storyboard run — that’s how you fix a design globally without touching fifty frames by hand.
 
 <Warning>
 **Reshot is not the same as regenerate**
@@ -63,16 +63,16 @@ To **reshot**, open the Actor Node and generate again. A reshot **rebuilds** eve
 
 <Columns cols={2}>
   <Card title="Describe physical features explicitly">
-    "Late 30s, shaved head, dark brown eyes, olive skin, faint scar over the left eyebrow." Specificity is what gives you a character, not a type.
+    “Late 30s, shaved head, dark brown eyes, olive skin, faint scar over the left eyebrow.” Specificity beats archetype.
   </Card>
-  <Card title="Use real-world reference analogues">
-    "Built like a middleweight boxer." "Voice of early Tom Waits." Reference analogues anchor the generation to something grounded.
+  <Card title="Use grounded analogues">
+    “Built like a middleweight boxer.” Anchors the generation to something concrete.
   </Card>
   <Card title="Avoid contradictions">
-    If the Hero Look has curly hair, don't write "straight-haired" in a variant unless that's the intentional change. Mismatches between Hero Look and variant are the biggest source of drift.
+    If the Hero Look has curly hair, don’t write “straight-haired” on a variant unless that’s the intentional change.
   </Card>
-  <Card title="Lock the Hero Look before making variants">
-    Approve the Hero Look first. Then every variant you build branches from a stable foundation.
+  <Card title="Lock the hero before variants">
+    Approve the Hero Look first. Then every variant branches from a stable foundation.
   </Card>
 </Columns>
 
@@ -80,35 +80,35 @@ To **reshot**, open the Actor Node and generate again. A reshot **rebuilds** eve
 
 <Columns cols={2}>
   <Card title="Props" href="/user/assets/props">
-    Single-image assets for objects — swords, mugs, cars, letters.
+    Object looks — swords, mugs, letters.
   </Card>
   <Card title="Sets" href="/user/assets/sets">
-    Environments and locations. Interiors, exteriors, panoramas.
+    Environments and locations.
   </Card>
   <Card title="Director Review Board" href="/user/assets/director-review-board">
-    The approval gate every asset must pass before storyboarding can run.
+    The approval gate before Storyboard.
   </Card>
   <Card title="Generating Frames" href="/user/storyboard/generating-frames">
-    How your approved actors get used downstream in the Storyboard Node.
+    How approved actors show up in Storyboard.
   </Card>
 </Columns>
 
 ## FAQ
 
-**How many variants can one Actor have?**
-There's no practical limit. Most characters need zero to three variants across a project. Build them as the script demands — don't pre-generate outfits you won't use.
+**How many variants can one actor have?**
+No practical hard limit. Most characters need zero to three. Build them as the script demands.
 
 **What if my actor looks different in every frame?**
-That almost always means the Hero Look was never locked. Open the Actor Node, approve one version as the canonical Hero Look, then reshot the storyboard frames. Consistency will snap into place.
+Usually the Hero Look was never approved. Lock one version at DRB, then regenerate the affected boards.
 
-**Can I upload my own reference image for an Actor?**
-Yes. Drag an image onto the Actor Node and Ozu uses it as the hero reference instead of generating from a description. Useful when you already have concept art or a real person you're basing the character on.
+**Can I upload my own reference image?**
+Yes, when the UI accepts a reference — concept art or a real person you’re basing the character on.
 
-**What happens when I reshot an Actor after the storyboard is built?**
-Every frame that used that Actor rebuilds on the next storyboard run. The old frames are preserved in the node's history — nothing is lost.
+**What happens when I reshot after Storyboard is built?**
+Frames that used that actor rebuild on the next Storyboard run. Prior takes stay in history.
 
-**Why do some actor generations come back blank or with a warning?**
-An AI provider's safety filter may have blocked the prompt. Adjust the description (often simpler, less ambiguous wording helps) and reshot. See [Safety blocks](/user/troubleshooting/safety-blocks/).
+**Why do some generations come back blank or with a warning?**
+A provider safety filter may have blocked the prompt. Simplify wording and reshot. See [Safety blocks](/user/troubleshooting/safety-blocks/).
 
-**Do Actors use credits every time I generate?**
-Yes. Each generation consumes credits, whether it's the first Hero Look or the tenth reshot. Credits are **held** when the job starts and **released** if generation fails, so only successful results are charged.
+**Do actors use credits every time I generate?**
+Yes. Credits are **held** when the job starts and **released** if generation fails — only successful results are charged.

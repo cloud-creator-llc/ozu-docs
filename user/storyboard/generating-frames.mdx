@@ -1,41 +1,39 @@
 ---
 title: "Generating Frames"
-description: "How the Storyboard Node turns approved beats into rendered frames, organized by scene, shot, and beat."
+description: "How Storyboard turns approved beats into stills, organized by scene, shot, and beat."
 ---
 
-The **Storyboard Node** is where your script becomes images. It takes the Scene/Shot/Beat breakdown from the Script Node, pulls in your approved Actors, Props, and Sets from the [Director Review Board](/user/assets/director-review-board/), and generates one **Frame** per beat.
+**Storyboard** is where the script becomes pictures. It takes the Scene / Shot / Beat breakdown from **Script Breakdown**, uses looks you approved at **Director Review Board**, and generates one **frame** per beat.
 
-One Storyboard Node binds to one Scene. A project with six scenes has six Storyboard Nodes — each one handling its scene's full shot list and producing a strip of frames that flow into the Timeline.
+## Before you generate
 
-## Before you run it
-
-The Storyboard Node only runs when two conditions are met:
+Storyboard runs when:
 
 <Columns cols={2}>
-  <Card title="The Script Node has analyzed your script">
-    Scenes, Shots, and Beats exist. Each Beat has a description and a `Scene.Shot.Beat` tag like `1.2.3`.
+  <Card title="Script Breakdown is done">
+    Scenes, shots, and beats exist. Each beat has a description and a tag like `1.2.3`.
   </Card>
-  <Card title="The DRB has approved the assets">
-    Every Actor, Prop, and Set wired to this scene is in the approved state. Pending or rejected assets block generation.
+  <Card title="DRB has approved the looks">
+    Actors, props, and sets for this scene are approved. Pending or rejected looks keep Storyboard gated.
   </Card>
 </Columns>
 
-If either is missing, the node tells you what's still needed and waits.
+If either is missing, the room tells you what’s still needed.
 
-## Run the Storyboard Node
+## Run Storyboard
 
-1. **Open the Storyboard Node for the scene.** Each scene has its own — find the one labeled for the scene you want to generate (e.g. `SC01 — Kitchen`).
+1. **Open Storyboard** from the top bar for the scene you’re boarding.
 
-2. **Review the shot list.** Shots are grouped with their cinematography: framing, lens, angle, movement. Each shot holds one or more beats. Adjust shot metadata or reorder beats if you need to before generating.
+2. **Review the shot list.** Shots show cinematography — framing, lens, angle, movement — with beats underneath. Adjust metadata or order before you spend credits if you need to.
 
-3. **Generate.** Trigger generation for the whole scene, a single shot, or one beat at a time. Progress appears per frame as each one renders.
+3. **Generate.** Whole scene, one shot, or one beat. Progress appears per frame as each take lands.
 
-4. **Review the results.** Frames appear in the scene/shot/beat grid as they complete. Approve, reframe, regenerate, or bin any frame from here.
+4. **Review.** Approve, reframe, regenerate, or set aside frames from the grid.
 
 
 ## How the grid is organized
 
-Frames are laid out in a comic-strip grid grouped by shot. Each shot row shows its cinematography at the top (lens, angle, movement) and the beats beneath it as thumbnails in order.
+Frames lay out like a comic strip, grouped by shot. Each shot row shows cinematography at the top and beat thumbnails in order:
 
 ```
 SHOT 1 — Wide establishing, dolly forward, 35mm
@@ -48,88 +46,84 @@ SHOT 3 — Insert, static, 85mm
   [ 1.3.1 ]
 ```
 
-Every frame is tagged with its `Scene.Shot.Beat` number. The tag is the frame's canonical address throughout the app — you'll see it in the Storyboard grid, on Timeline clips, and in the Asset Library.
+Every frame keeps its `Scene.Shot.Beat` address — you’ll see that tag in Storyboard, on timeline clips in Editing Room, and in exports.
 
 ## How generation works
 
-When you generate a frame, the Storyboard Node assembles its prompt from every piece of context the beat has:
+For each frame, Ozu assembles context from:
 
-- **The beat's description** — what happens in that instant.
-- **The shot's cinematography** — framing, lens, angle, movement, blocking.
+- **The beat’s description** — what happens in that instant.
+- **The shot’s cinematography** — framing, lens, angle, movement, blocking.
 - **The scene context** — location, time of day, mood.
-- **The approved assets** — Actors, Props, and Sets wired to this scene are used as visual references, which is what keeps characters and locations consistent across frames.
+- **Approved looks** — actors, props, and sets from DRB, used as visual references so cast and world stay consistent.
 
-Frames render in parallel — Ozu doesn't wait for beat 1 to finish before starting beat 2. A ten-beat scene usually takes about as long as a three-beat one, give or take.
+Frames render in parallel where possible — you don’t wait for beat 1 before beat 2 starts.
 
 <Tip>
-**Progress is shown per-frame**
+**Progress is per-frame**
 
-Each beat has its own status indicator while the scene is generating. If one frame fails, the others keep going — only the failed one needs attention.
+Each beat has its own status while the scene generates. If one fails, the others keep going — only the failed beat needs attention.
 </Tip>
 
 ## After generation
 
-Once frames exist, you have three kinds of moves:
-
 <Columns cols={2}>
   <Card title="Reframe">
-    Crop the frame with the marquee tool to re-compose it. Spawns a [Camera View](/user/assets/camera-view/) and regenerates the beat. [How to reframe →](/user/storyboard/reframing-beats/)
+    Crop / reframe to recompose the take. [How to reframe →](/user/storyboard/reframing-beats/) · [Camera control →](/user/assets/camera-view/)
   </Card>
   <Card title="Regenerate">
-    Re-roll a frame with the same inputs, or batch-regenerate a whole scene. [How to regenerate →](/user/storyboard/regenerating-frames/)
+    Re-roll one frame or a whole scene. [How to regenerate →](/user/storyboard/regenerating-frames/)
   </Card>
-  <Card title="Bin">
-    Move a frame out of the active sequence without deleting it. Binned frames stay in the scene's history and can be restored later.
+  <Card title="Set aside">
+    Move a frame out of the active sequence without deleting it. History keeps prior takes so you can restore later.
   </Card>
 </Columns>
 
-Frames in the active sequence flow forward to the Timeline in beat order. Binned frames stay in the project's asset bin so you can drag them back if you change your mind.
+Active-sequence frames feed **Editing Room** in beat order.
 
 <Warning>
-**Reshot an asset if the problem is the character or set**
+**Reshot the look if the character or set is wrong**
 
-If you're regenerating the same beat over and over because a character looks wrong, the problem isn't the frame — it's the asset. Reshot the Actor (or Prop, or Set), then regenerate. The frame will inherit the fixed asset automatically. See [Actors and Wardrobe](/user/assets/actors-and-wardrobe/).
+If you keep regenerating the same beat because a face or location is off, the problem isn’t the frame — it’s the asset. Fix it at Director Review, then regenerate. See [Actors and Wardrobe](/user/assets/actors-and-wardrobe/).
 </Warning>
 
 ## Credits and failures
 
-Generating a frame holds credits when the job starts and **settles** them (debits your balance) on success. If generation **fails** for any reason — a provider timeout, a safety block, a transient error — the held credits are **released** and you are not charged.
-
-This means you can run a scene without worrying that a failed frame costs you anything. Retry the failed beat when you're ready.
+Generating a frame holds credits when the job starts and **settles** them on success. If generation **fails** — timeout, safety block, transient error — held credits are **released**. Retry the failed beat when you’re ready.
 
 ## Related
 
 <Columns cols={2}>
   <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
-    The crop marquee tool and how Camera View regenerates a beat with new framing.
+    Crop / reframe for a new composition.
   </Card>
   <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
-    Single-frame retry vs. batch regeneration — when to use each.
+    Single-beat retry vs. scene-wide regeneration.
   </Card>
   <Card title="Director Review Board" href="/user/assets/director-review-board">
-    The approval gate that must pass before the Storyboard Node can run.
+    The approval gate before Storyboard unlocks.
   </Card>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The hierarchy the Storyboard Node operates on.
+    The hierarchy Storyboard operates on.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Why do I have one Storyboard Node per scene instead of one for the whole project?**
-Each scene has its own shot list, assets, and tone. Binding one Storyboard Node to one scene keeps the grid manageable and lets you regenerate scenes independently. All the scenes' frames still flow into a single Timeline.
+**Do I board one scene at a time?**
+Yes — work scene by scene so the grid stays manageable and you can regenerate independently. All scenes’ frames still assemble in Editing Room.
 
 **Do frames all generate at once?**
-They're parallelized across beats, so a scene with many beats doesn't take proportionally longer than one with a few. There are practical rate limits, so very large scenes stagger slightly — but you don't wait sequentially.
+They’re parallelized across beats. Very large scenes may stagger under rate limits, but you don’t wait strictly one-by-one.
 
-**What if a frame fails to generate?**
-The beat is marked failed, the others keep going, and you aren't charged for the failure. Retry the beat from the Storyboard Node. If it keeps failing, check the beat description for anything that might trigger a [safety block](/user/troubleshooting/safety-blocks/).
+**What if a frame fails?**
+That beat is marked failed; others continue; you aren’t charged for the failure. Retry from Storyboard. Persistent failures may be a [safety block](/user/troubleshooting/safety-blocks/).
 
-**Can I edit a beat's description after the storyboard is generated?**
-Yes. Edit the description in the Storyboard Node (or back in the Script Node's analysis view) and regenerate the frame. The new image replaces the old one.
+**Can I edit a beat’s description after boards exist?**
+Yes. Edit in Storyboard (or back in Script Breakdown) and regenerate that frame.
 
-**Will editing a shot's cinematography re-render its frames automatically?**
-No. Cinematography edits apply to the next generation. To apply them to existing frames, regenerate those frames — either one at a time or as a batch.
+**Will changing shot cinematography auto-rebuild frames?**
+No. Edits apply on the next generation. Regenerate the affected frames to apply them.
 
-**Can I manually add a beat that wasn't in the script?**
-Yes. Add a new beat inside a shot, write its description, and generate. The new beat gets its own `Scene.Shot.Beat` tag and slots into the sequence.
+**Can I add a beat that wasn’t in the script?**
+Yes, when the UI allows adding a beat inside a shot. Write a description, generate, and it gets its own `Scene.Shot.Beat` tag in sequence.

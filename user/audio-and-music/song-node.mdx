@@ -1,30 +1,31 @@
 ---
-title: "Song Node"
-description: "Generate AI music or upload an audio track as the score, then sync it to the Timeline's Music track."
+title: "Score & music"
+sidebarTitle: "Score & music"
+description: "In Recording Booth — generate or upload score, then sync it to Editing Room’s Music track."
 ---
 
-The **Song Node** is where music comes from. Either generate a score with AI — describing mood, genre, and instrumentation — or upload an audio file you already have. Approved music syncs into the Timeline's Music track, underneath your dialogue.
+**Recording Booth** is also where music comes from. Generate a score from mood and instrumentation, or upload a track you already have. Approved music feeds the **Music** track on the timeline in Editing Room, under dialog.
 
 ## Two ways to get music
 
 <Columns cols={2}>
   <Card title="Generate with AI">
-    Describe the music you want — mood, genre, instruments, tempo — and Ozu generates a track. Iterate on the description until the feel is right.
+    Describe mood, genre, instruments, tempo — Ozu generates a track. Iterate the prompt until the feel is right.
   </Card>
   <Card title="Upload a file">
-    Drop in a music file you own or have licensed. The Song Node handles it the same as a generated track — waveform display, trimming, volume control.
+    Drop in music you own or have licensed. Same waveform, trim, and volume tools as a generated track.
   </Card>
 </Columns>
 
-Most creators use both: generate a scratch track to time the scene, then replace with a licensed track for the final export.
+Many people do both: generate a scratch track to time the scene, then replace with a licensed cue for the export you share.
 
-## Generating music with AI
+## Generating music
 
-The Song Node's generation input is a **prompt** describing the music you want. You have three dimensions to specify:
+The prompt has three useful dimensions:
 
 - **Mood** — tense, hopeful, menacing, elegiac, playful, triumphant
 - **Genre** — orchestral, electronic, ambient, jazz, folk, hybrid
-- **Instruments** — piano, strings, synths, percussion, specific instruments like cello or 808
+- **Instruments** — piano, strings, synths, percussion, or specifics (cello, 808)
 
 Example prompts:
 
@@ -34,100 +35,89 @@ Example prompts:
 
 > *"Ambient synth drone with occasional bell tones. Weightless and uncertain."*
 
-1. **Write a prompt.** Be specific — vague prompts generate generic music.
+1. **Write a prompt.** Be specific — vague prompts sound generic.
 
-2. **Set target duration.** The Song Node will try to match it, usually within a few seconds.
+2. **Set target duration** when the control is available. The booth aims to match it.
 
-3. **Click Generate.** A track renders with a visible waveform.
+3. **Generate.** A track renders with a waveform.
 
-4. **Play it back.** If the vibe is right, approve it. If not, adjust the prompt and regenerate.
+4. **Play it.** Approve if the vibe is right; otherwise adjust the prompt and try again.
 
 
 <Tip>
-**Describe the feeling, not the scene.** Prompts like "sad" and "creepy" produce generic results. Prompts like "weightless grief, distant piano, no percussion" produce music with specific emotional shape.
+**Describe the feeling, not the plot summary.** “Sad” and “creepy” stay generic. “Weightless grief, distant piano, no percussion” has shape.
 </Tip>
 
 ## Uploading a file
 
-If you already have music — licensed, original, or a placeholder — drag the audio file into the Song Node. It loads with the same waveform display and trimming tools as a generated track.
+Drag a music file into the booth. It loads with the same waveform and trim tools as a generated track.
 
 <Warning>
 **Licensing is your responsibility**
 
-Ozu does not verify that uploaded music is licensed for your use. Make sure any track you upload and export is legally yours to use for the project's intended distribution.
+Ozu does not verify that uploaded music is cleared for your use. Make sure any track you export is legally yours for the intended distribution.
 </Warning>
 
-## The waveform visualizer
+## Waveform, trim, and volume
 
-Every track — generated or uploaded — displays as a **waveform**: a horizontal graph of audio amplitude over time. You use the waveform for three things:
+Every track — generated or uploaded — shows a **waveform**:
 
-- **Spotting peaks and lulls** — where the music climaxes or drops out
-- **Trimming** — dragging the edges in to start later or end earlier
-- **Syncing to picture** — lining up a musical hit with a cut on the Timeline
+- **Spot peaks and lulls** — where the cue climaxes or drops out
+- **Trim** — pull edges to cut silence or a slow intro
+- **Aim sync** — line a hit up with a cut once you’re in Editing Room
 
-## Trimming and volume
-
-Two adjustments live on the Song Node itself (before the track reaches the Timeline):
-
-- **Trim** — drag the waveform's left edge to cut silence or a slow intro; drag the right edge to cut a long outro.
-- **Volume** — set the overall track volume. Music usually sits below dialogue; a default of around 60–70% is a reasonable starting point.
-
-For finer moves (fades, ducking, cross-fades), use the Timeline after the track syncs.
+Volume usually sits under dialog; roughly 60–70% is a common starting point. Finer fades and ducking happen on the timeline.
 
 ## Pan
 
-For stereo placement, the Song Node has a **pan** control — center is default, hard left or right places the track in one speaker. Most scores stay centered; pan is useful for specific effects.
+A **pan** control places the cue in the stereo field — center by default. Most scores stay centered; pan is for specific effects.
 
-## Syncing to the Timeline
+## Syncing to Editing Room
 
-The Song Node connects to the Timeline the same way other nodes do: draw a line from the Song Node's output to the Timeline's input. The Timeline's **Music track** picks up the approved song automatically.
+1. **Approve the song** in Recording Booth.
 
-1. **Approve the song** in the Song Node.
+2. **Open Editing Room.** The cue appears on the **Music** track (often from the start of the scene or cut).
 
-2. **Connect to the Timeline.**
-
-3. **Open the Timeline editor.** The music appears on the Music track, usually at timecode zero.
-
-4. **Drag to retime** if the music should start later. Use the Timeline's clip controls for fades.
+3. **Drag to retime** if music should enter later. Use clip controls for fades.
 
 
-## Multiple songs per project
+## Multiple cues
 
-One Song Node holds one track. For scenes with multiple pieces of music — an opening theme, a chase cue, a closing track — use multiple Song Nodes, each connected to the same Timeline. They stack on the Music track in the order you place them.
+One approved track is one Music clip. For an opening theme, a chase cue, and a close — generate or upload each piece and place them on the Music track in Editing Room in the order you want.
 
 ## Related
 
 <Columns cols={2}>
-  <Card title="Audio Node" href="/user/audio-and-music/audio-node">
-    The other audio node — dialogue and voiceover, not music.
+  <Card title="Dialogue & voices" href="/user/audio-and-music/audio-node">
+    The other booth job — dialog and VO, not score.
   </Card>
   <Card title="Tracks" href="/user/timeline/tracks">
-    Where approved music lands — the Timeline's Music track.
+    Where approved music lands — Editing Room’s Music track.
   </Card>
   <Card title="Color and Effects" href="/user/timeline/color-and-effects">
-    The editorial layer that shapes the visual side of what the music scores.
+    Visual polish that rides with the same cut the music scores.
   </Card>
   <Card title="Export Formats" href="/user/export/export-formats">
-    How music mixes into the final MP4.
+    How music mixes into the exported MP4.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Can I generate music in a specific tempo (BPM)?**
-Include the tempo in your prompt — for example, *"80 BPM ambient synth."* The Song Node will aim for it but isn't frame-accurate to an exact BPM.
+**Can I specify BPM?**
+Include tempo in the prompt — e.g. *“80 BPM ambient synth.”* The model aims for it; it’s not a metronome-locked grid.
 
 **Do generated tracks have vocals?**
-Not by default. Ozu's generation is oriented toward score and instrumental music. Vocal generation is a separate flow planned as a future feature.
+Not by default. Generation is oriented toward instrumental score. Sung vocals may come later.
 
-**What audio formats can I upload?**
-Standard music formats: MP3, WAV, AAC, M4A, FLAC, OGG. If you have a file in an unusual format, convert it to MP3 or WAV before uploading.
+**What formats can I upload?**
+Common music formats: MP3, WAV, AAC, M4A, FLAC, OGG. Convert unusual formats to MP3 or WAV first.
 
-**Can I loop a short music clip to cover a long scene?**
-The Song Node doesn't auto-loop. Either generate a track at the full scene length, or place multiple copies of the same Song Node's output on the Timeline to approximate a loop.
+**Can I loop a short cue?**
+There’s no auto-loop. Generate a longer cue, or place multiple copies on the Music track to approximate a loop.
 
-**Is the generated music cleared for commercial use?**
-Generation rights depend on the underlying AI model's terms. Check the Ozu terms of service for specifics — in general, generated music is yours to use for the project you created it in. For commercial release, verify the current policy.
+**Is generated music cleared for commercial use?**
+Rights follow the current Ozu terms and the underlying model’s rules. For commercial release, verify the policy you’re shipping under.
 
-**Can I edit the generated music outside Ozu?**
-Yes. Export the Timeline as MP4 and the music is baked in. If you need the music as a standalone stem, download the track from the Song Node's playback controls.
+**Can I take the music out of Ozu?**
+Export the animatic as MP4 with music baked in, or download the track from the booth’s playback controls when that option is available.

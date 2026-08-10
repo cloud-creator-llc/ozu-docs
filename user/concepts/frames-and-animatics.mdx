@@ -1,73 +1,69 @@
 ---
 title: "Frames and Animatics"
-description: "What Ozu actually produces — single rendered frames and the animatic that strings them together."
+description: "What Ozu produces — stills per beat in Storyboard, and the timed first cut in Editing Room."
 ---
 
-Ozu produces two kinds of visual output: **frames** and an **animatic**. Frames are the still images. The animatic is what happens when you play them back in sequence, with timing and sound. Knowing the difference — and how the two relate — makes everything downstream easier to reason about.
+Ozu produces two kinds of picture output: **frames** and an **animatic**. Frames are stills. The animatic is what happens when you play them in order with timing and sound. Knowing the difference makes Storyboard and Editing Room easier to reason about.
 
 ## What a Frame is
 
-A **Frame** is a single rendered image of one beat in your script. One beat, one frame.
+A **Frame** is one rendered image of one beat. One beat, one frame.
 
-If your script analysis produces 42 beats, you'll eventually generate 42 frames. Each frame carries the beat's address — `1.1.3`, for example — so it always knows where it lives in the story.
+If breakdown produces 42 beats, you’ll eventually generate 42 frames. Each frame carries the beat’s address — `1.1.3`, for example — so it always knows where it lives in the story.
 
 <Columns cols={2}>
   <Card title="One beat = one frame">
-    Every beat in the script produces exactly one rendered image. Beats are the atomic unit; frames are their visual form.
+    Beats are the atomic unit; frames are their visual form.
   </Card>
   <Card title="Tagged to the story">
-    Every frame carries its Scene.Shot.Beat address, plus references to the Actors, Props, and Sets it contains.
+    Every frame carries its Scene.Shot.Beat address, plus references to the actors, props, and sets it uses.
   </Card>
   <Card title="Regenerable in place">
-    You can reshot a single frame from the Storyboard Node without touching any of its neighbors.
+    Re-roll a single frame in Storyboard without touching its neighbors.
   </Card>
 </Columns>
 
 ## What an Animatic is
 
-An **Animatic** is the timeline assembly of all your frames into a playable video — frames laid out in order, with durations, audio, color, and transitions. It's the rough cut of your scene.
+An **Animatic** is the timeline assembly of your frames into a playable video — order, durations, dialog, music, and simple polish. It’s the rough cut of the scene: the first cut Ozu delivers.
 
-The Timeline Node is where the animatic lives. You arrange frames on tracks, add voiceover and music, color-grade per beat, and insert transitions. Hit play and you're watching your scene for the first time.
+That assembly lives in **Editing Room**. The tracks strip inside that room is the **timeline**.
 
 <Tip>
-**Frames are stills. The animatic is the movie.** A storyboard gives you the shape of the story; the animatic gives you its pacing.
+**Frames are stills. The animatic is the movie.** Storyboard gives you the shape of the story; Editing Room gives you its pacing.
 </Tip>
 
 ## Frames vs. Storyboard vs. Animatic
 
-Three related words, one key distinction.
-
 | Term | What it is | Where it lives |
 |---|---|---|
-| **Frame** | A single rendered image of one beat | Inside the Storyboard Node |
-| **Storyboard** | The full collection of frames, laid out by scene/shot/beat | The Storyboard Node's grid view |
-| **Animatic** | The frames played back as a timed video with audio | The Timeline Node |
+| **Frame** | A single rendered image of one beat | Inside **Storyboard** |
+| **Storyboard** | The collection of frames by scene / shot / beat | The **Storyboard** room grid |
+| **Animatic** | Frames played as timed video with audio | **Editing Room** (timeline) |
 
-A **storyboard** is static — a grid of panels. An **animatic** is dynamic — a video you can scrub, with sound and timing attached. Ozu produces both from the same set of frames.
+A **storyboard** is static — a grid of panels. An **animatic** is dynamic — a cut you can scrub, with sound and timing. Ozu produces both from the same frames.
 
 ## How they relate
 
-The flow is one-way: frames feed the storyboard, the storyboard feeds the animatic.
+1. **Storyboard** generates one frame per beat. You reframe, regenerate, or keep going.
+2. **Editing Room** reads those frames onto the timeline and adds dialog, music, and editorial moves.
+3. When you change a frame upstream, the animatic picks up the new version — you don’t re-bake the whole cut for every image swap.
 
-1. The **Storyboard Node** generates one frame per beat. You approve, reject, or reshot any of them.
-2. The **Timeline Node** reads those frames and assembles them into the animatic. Order, duration, audio, and color all live here.
-3. When you change a frame upstream, the animatic picks up the new version automatically.
-
-You don't re-render the animatic every time you tweak a frame — the Timeline just references whatever the current version of each frame is. Edit, swap, or reshot a frame and the animatic updates on the next playback.
+Edit, swap, or regenerate a frame and the next playback in Editing Room shows the update. Your timing and transitions stay unless you change them.
 
 ## Output formats
 
-You can export either the frames, the storyboard, or the animatic on its own:
+Export frames, a storyboard package, or the animatic:
 
 <Columns cols={2}>
   <Card title="PDF Storyboard">
-    Every frame laid out as a printable booklet — one scene per page, beat notation in the margin. Useful for pitch meetings and production review.
+    Frames as a printable booklet — useful for pitches and production review.
   </Card>
   <Card title="ZIP Frames">
-    Each frame as a separate image file, named by beat ID. Useful when you want to hand frames off to an illustrator or bring them into another tool.
+    Each frame as a file, named by beat ID — hand off to an illustrator or another tool.
   </Card>
   <Card title="MP4 Animatic">
-    The full video — H.264, standard resolution, with audio baked in. Open it in Premiere, Final Cut, or DaVinci Resolve for further editing.
+    The timed cut with audio baked in — open in Premiere, Final Cut, or Resolve to finish.
   </Card>
 </Columns>
 
@@ -75,35 +71,35 @@ You can export either the frames, the storyboard, or the animatic on its own:
 
 <Columns cols={2}>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The three levels of hierarchy that frames and animatics inherit from.
+    The hierarchy frames and animatics inherit.
   </Card>
-  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
-    How the Storyboard Node and Timeline Node fit into the full pipeline.
+  <Card title="Wizard phases" href="/user/concepts/pipeline-and-nodes">
+    How Storyboard and Editing Room fit the seven rooms.
   </Card>
-  <Card title="Generate frames" href="/user/storyboard/generating-frames">
-    How the Storyboard Node turns beats into visuals.
+  <Card title="Generating frames" href="/user/storyboard/generating-frames">
+    How Storyboard turns beats into stills.
   </Card>
-  <Card title="Edit the timeline" href="/user/timeline/editor-overview">
-    Assemble the animatic — tracks, playback, color, transitions.
+  <Card title="Editing Room" href="/user/timeline/editor-overview">
+    Assemble the animatic — tracks, playback, polish.
   </Card>
 </Columns>
 
 ## FAQ
 
 **Is a frame the same thing as a shot?**
-No. A shot is a subdivision of a scene (one camera framing), and a shot usually contains several beats. One beat produces one frame, so one shot usually produces multiple frames.
+No. A shot is a camera framing inside a scene and usually holds several beats. One beat → one frame, so one shot usually produces multiple frames.
 
 **Can I have more than one frame per beat?**
-The base model is one frame per beat. If you need alternate looks for the same beat — to pick the best take — reshot the beat from the Storyboard Node. Past versions are preserved in the asset history.
+The base model is one active frame per beat. Prior takes stay in history when you regenerate or reframe.
 
-**Does the animatic have its own file, or is it just a playback of the frames?**
-Both. In the Timeline Node the animatic is a live playback of your current frames. When you export, Ozu renders an MP4 with the frames, audio, and color grade baked in.
+**Does the animatic have its own file?**
+In Editing Room it’s a live playback of current frames. On export, Ozu renders an MP4 with picture, audio, and polish baked in.
 
 **Can I drop in my own footage instead of generated frames?**
-Yes. Drag any image or video file onto the canvas and Ozu creates an Imported Asset. You can slot it into the storyboard and timeline alongside generated frames.
+Where the app accepts imports, you can bring external stills or clips into the cut alongside generated boards. Don’t expect a separate Flow-canvas import shelf — use the import controls in the room you’re in.
 
 **What resolution are my frames?**
-Frames are generated at the aspect ratio you picked at onboarding — 16:9, 4:3, 9:16, or 1:1 — and at the resolution tier selected for that generation. You can reshot at a different resolution later.
+They follow the project aspect ratio (e.g. 16:9, 4:3, 9:16, 1:1) and the resolution tier for that generation.
 
-**Do I lose the animatic if I edit the storyboard?**
-No. The Timeline references frames by their beat ID. If you reshot a frame or change its order, the animatic updates on the next play — your timeline edits (duration, audio, transitions) are preserved.
+**Do I lose the animatic if I edit Storyboard?**
+No. The timeline references frames by beat ID. Regenerate a frame and the cut updates on the next play — your editorial work stays until you change it.

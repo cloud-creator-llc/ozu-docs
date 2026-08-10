@@ -1,105 +1,99 @@
 ---
-title: "Camera View"
-description: "How Ozu handles framing and re-framing — the node that powers reframe operations across the storyboard."
+title: "Camera control"
+sidebarTitle: "Camera control"
+description: "Reframe a Storyboard beat — tighter composition without rebuilding cast and set."
 ---
 
-A **Camera View** is the node that handles framing and re-framing for a beat. Most people encounter it indirectly: when you crop a frame in the [Storyboard Node](/user/storyboard/reframing-beats/), Ozu auto-spawns a Camera View node and uses it to regenerate the beat with your new framing intent.
+**Camera control** is how you change framing on a beat inside **Storyboard**. Most of the time you meet it through the crop / reframe flow: draw the composition you want, and Ozu regenerates that beat with the new framing intent — same approved cast, props, and sets.
 
-You can also create Camera View nodes manually on the Flow canvas when you want finer control over how a specific beat is composed.
+You’re not spawning anything on a canvas. You’re directing one take tighter (or wider) and getting a full-resolution frame back.
 
-## How reframing actually works
+## How reframing works
 
-Cropping a storyboard frame is not a cosmetic trim. Ozu doesn't just clip pixels — it re-generates the underlying image with a new framing instruction, so the result is a real, full-resolution frame with the tighter composition you asked for.
+Cropping a storyboard frame is not a cosmetic pixel trim. Ozu re-generates the image with a new framing instruction so you get a real recomposed take.
 
-Here's what happens end-to-end when you reframe:
+1. **Open the beat in Storyboard** and select the frame that needs a better composition.
 
-1. **Drag the crop marquee** on a generated frame in the Storyboard Node. Draw the rectangle around the area you want the frame to become.
+2. **Draw the crop / reframe region** around the area you want the new take to favor.
 
-2. **Ozu records the crop rect.** The coordinates are saved as a framing intent — "re-shoot this beat tighter, on this region."
+3. **Confirm.** Ozu records that rectangle as framing intent — “re-shoot this beat tighter, on this region.”
 
-3. **A Camera View node spawns automatically.** It appears on the canvas wired to the beat. You rarely need to open it; it handles the handoff.
+4. **The beat regenerates** with the new framing, the original scene context, and the same approved actors, props, and sets.
 
-4. **The beat regenerates.** The Camera View passes the new framing intent, the original scene context, and the same approved Actors/Props/Sets to the image model. The result replaces the old frame.
-
-5. **The updated frame flows downstream.** Every place the beat appears — the Storyboard grid, the Timeline track, the Asset Library — picks up the new version.
+5. **Downstream picks up the new take.** Editing Room’s timeline clip for that beat updates in place; exports use the reframed image.
 
 
 <Tip>
-**Iterate on framing before committing to the timeline**
+**Iterate on framing before you lock the cut**
 
-Reframing is cheap compared to rewriting a beat. If a frame is close but the composition feels off, try a tighter crop before reshooting the whole beat or the asset behind it.
+Reframing is cheaper than rewriting a beat. If a frame is close but the composition feels off, try a tighter (or wider) pass before reshaping the asset behind it.
 </Tip>
 
-## Creating a Camera View manually
+## Framing language
 
-You don't need to create Camera View nodes by hand in most projects — the crop workflow handles it. But when you want deliberate control over how a specific beat is composed, you can:
+When the UI asks for framing intent — or when you’re describing a shot in Breakdown / Storyboard — talk like a shot list:
 
-1. **Add a Camera View node** from the Flow canvas toolbar.
+- “Medium two-shot, eye level.”
+- “Low-angle close-up.”
+- “Wide establishing, slight push in.”
 
-2. **Wire it to the beat.** Connect the Camera View between the beat's Shot and the Storyboard Node. It becomes the framing interpreter for that beat.
+Clear camera language helps the next generation land closer to what you mean.
 
-3. **Describe the framing intent.** "Medium two-shot, eye level." "Low-angle close-up, Dutch tilt." Treat it like a camera direction in a shot list.
+## Reframe vs. regenerate vs. reshot
 
-4. **Regenerate the beat.** The Storyboard Node re-renders that beat through the Camera View.
-
-
-Manually placed Camera Views are useful when auto-generation keeps picking a framing you don't want, or when you're building out a shot list where every beat's composition matters.
-
-## Reframe vs. reshot vs. regenerate
-
-Reframing is one of three ways to change a storyboard frame. They do different things:
+Three ways to change a board — different scopes:
 
 <Columns cols={2}>
   <Card title="Reframe">
-    Crop marquee or Camera View. Changes the **composition** of a single beat. Same actors, same set, new framing.
+    Crop / camera control. Changes **composition** for one beat. Same cast and set, new framing.
   </Card>
   <Card title="Regenerate">
-    Re-roll a single frame with the same inputs. Useful when a frame's composition is right but the execution is weak.
+    Re-roll one frame with the same inputs. Composition intent stays; you want another take.
   </Card>
   <Card title="Reshot">
-    Regenerate an **asset** (Actor, Prop, or Set). Every frame that used that asset rebuilds on the next storyboard run.
+    Change an **actor, prop, or set** at Director Review (or earlier). Frames that used that look rebuild on the next Storyboard pass.
   </Card>
 </Columns>
 
 <Warning>
-**Credits are consumed on each reframe**
+**Credits on every successful reframe**
 
-Every reframe runs a new image generation, so it costs credits the same way a fresh frame does. Iterate with intent — don't slide the crop marquee around randomly.
+Each reframe runs a new image generation. Iterate with intent — don’t slide the crop around randomly.
 </Warning>
 
 ## Related
 
 <Columns cols={2}>
   <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
-    The crop marquee workflow in the Storyboard Node, step by step.
+    The crop / reframe workflow in Storyboard, step by step.
   </Card>
   <Card title="Generating Frames" href="/user/storyboard/generating-frames">
-    How the Storyboard Node turns beats into frames in the first place.
+    How Storyboard turns beats into stills.
   </Card>
   <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
-    Single-frame retry and batch regeneration when a frame needs another pass.
+    Single-beat retry and scene-wide regeneration.
   </Card>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The hierarchy every Camera View plugs into.
+    The hierarchy every frame plugs into.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Do I need to create Camera View nodes myself?**
-Usually no. The crop marquee in the Storyboard Node spawns them automatically. Create them manually only when you want explicit control over a beat's composition.
+**Do I set up a separate camera room?**
+No. Camera control lives inside Storyboard’s reframe flow for that beat.
 
-**What happens to the original frame after I reframe?**
-It's replaced by the new, re-generated frame. The old version stays in the node's history so nothing is lost, but the beat's current frame is the new one.
+**What happens to the original frame?**
+The active beat shows the new take. Prior generations stay in history so you can roll back.
 
-**Can one Camera View affect multiple beats?**
-No. Each Camera View binds to a single beat. If you want to re-compose multiple beats, you'll either crop each one individually or adjust framing upstream in the Script Node's shot breakdown.
+**Can one framing change cover many beats?**
+No. Each reframe binds to one beat. For a different look across a shot, reframe (or regenerate) the beats you care about — or adjust shot cinematography upstream and regenerate.
 
-**Why did my crop produce a very different image than I expected?**
-Cropping is a framing instruction, not a pixel trim. The model re-generates the beat with the new composition in mind — so lighting, actor position, and background can shift. If the new image strays too far, reshoot with a more specific framing description in a manually placed Camera View.
+**Why did my crop produce a very different image?**
+The crop is a framing instruction, not a pixel trim. Lighting, pose, and background can shift. If it drifts too far, try again with a clearer framing note or a more generous region.
 
-**Does reframing use the same approved assets?**
-Yes. A Camera View inherits the approved Actors, Props, and Sets wired to the beat's Scene. Your characters and locations stay consistent; only the composition changes.
+**Does reframing keep approved assets?**
+Yes. Cast, props, and sets approved at Director Review stay; only composition changes.
 
-**Is there an undo if I don't like the reframe?**
-The node's history preserves prior versions. Open the Storyboard Node and roll back to a previous generation, or regenerate the beat again with a different crop.
+**Is there undo?**
+Use Storyboard history to restore a prior take, or reframe again with a different region.

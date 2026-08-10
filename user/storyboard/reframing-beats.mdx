@@ -1,111 +1,109 @@
 ---
 title: "Reframing Beats"
-description: "The crop marquee tool — reframe a storyboard frame by drawing a rectangle, and let Camera View regenerate the beat at the new composition."
+description: "Recompose a storyboard take — draw the framing you want and regenerate the beat."
 ---
 
-Sometimes a generated frame is almost right. The actor, the set, and the action are correct — the composition just isn't. Maybe the framing is too wide; maybe the subject is too centered; maybe you want a tighter angle on the action.
+Sometimes a generated frame is almost right. Cast, set, and action are correct — the composition isn’t. Too wide, too centered, or you want a tighter angle on the same moment.
 
-**Reframing** is the fix. Draw a crop marquee on the frame, and Ozu regenerates the beat with your new framing intent. The result is a real, full-resolution frame composed to match what you drew.
+**Reframing** is the fix. Draw the region you want, and Ozu regenerates the beat with that framing intent. You get a full-resolution take composed to match what you asked for — not a cropped JPEG of the old one.
 
 ## When to reframe
 
 <Columns cols={2}>
-  <Card title="The frame is close but not tight enough">
+  <Card title="Close but not tight enough">
     The subject reads, but the composition feels loose. Crop in.
   </Card>
-  <Card title="The focal point is off-center">
-    The important part of the beat is to one side. Crop to rebalance.
+  <Card title="Focal point is off">
+    The important part of the beat sits to one side. Reframe to rebalance.
   </Card>
-  <Card title="You want a different angle">
-    The current frame is wide; you want a close-up on the same moment. Draw a tight crop.
+  <Card title="Different angle on the same moment">
+    The take is wide; you want a close-up of the same beat. Draw a tight region.
   </Card>
-  <Card title="You want variations of the same beat">
-    Reframe the same beat two or three times to get coverage — wide, medium, tight — all of the same instant.
+  <Card title="Coverage variants">
+    Reframe the same beat a few times for wide / medium / tight coverage of one instant.
   </Card>
 </Columns>
 
-Reframing is for composition. If the **content** of the frame is wrong — the actor looks off, the set is wrong — reach for a [reshot](/user/assets/actors-and-wardrobe/) of the underlying asset, not a reframe.
+Reframing is for composition. If the **content** is wrong — actor off, set wrong — [reshot the look](/user/assets/actors-and-wardrobe/) at Director Review, don’t reframe forever.
 
-## The crop workflow
+## The reframe workflow
 
-1. **Select a frame in the Storyboard Node.** Click the frame you want to reframe.
+1. **Select a frame in Storyboard.**
 
-2. **Drag the crop marquee.** Draw a rectangle over the area of the frame you want the new composition to target. The marquee is the new framing intent, not a pixel-level trim.
+2. **Draw the crop / reframe region** over the area the new take should favor. That’s framing intent, not a pixel trim.
 
-3. **Confirm the crop.** Ozu captures the crop rect as the framing instruction.
+3. **Confirm.** Ozu records the region as the new composition instruction.
 
-4. **A Camera View spawns automatically.** It appears on the Flow canvas wired to the beat. The Camera View handles the handoff from "crop rect" to "new image."
+4. **The beat regenerates** with the new framing, original scene context, and the same approved actors, props, and sets.
 
-5. **The beat regenerates.** The image model renders the beat again with the new framing, the original scene context, and the same approved Actors, Props, and Sets. The updated frame replaces the old one in the grid.
-
-6. **The new frame propagates.** Timeline clips pick up the new image, the Asset Library updates, and downstream exports use the reframed version.
+5. **The new take replaces the active frame** in the grid. Editing Room’s timeline clip for that beat updates; exports use the reframed image.
 
 
 <Tip>
 **The crop is an intent, not a pixel trim**
 
-Ozu doesn't literally cut pixels from the old image. It uses your rectangle to tell the model "re-shoot this beat at this framing" and generates a fresh image. Expect the new frame to look like a recomposed shot — lighting and actor position may shift slightly.
+Ozu doesn’t literally cut pixels from the old image. It tells the model “re-shoot this beat at this framing” and generates a fresh take. Lighting and pose may shift slightly — that’s normal for a recomposed shot.
 </Tip>
 
-## Iterate before the Timeline
+## Iterate before Editing Room
 
-The Storyboard is the right place to iterate on framing. Once a frame lands on the Timeline and you've set its duration, transitions, and surrounding beats, reframing becomes more disruptive.
+Storyboard is the right place to chase framing. Once a frame sits on the timeline with duration and transitions, reframing is more disruptive.
 
 <Columns cols={2}>
-  <Card title="Iterate in the Storyboard">
-    Reframe until the grid reads as a coherent shot list. Fast to iterate, cheap in credits relative to re-editing the Timeline.
+  <Card title="Iterate in Storyboard">
+    Reframe until the grid reads as a coherent shot list. Fast to iterate relative to re-cutting the timeline.
   </Card>
-  <Card title="Commit on the Timeline">
-    Once you've arranged and timed the animatic, touch framing only when necessary. Timeline edits get pricier the more work has been stacked on a beat.
+  <Card title="Commit in Editing Room">
+    Once you’ve timed the animatic, touch framing only when necessary.
   </Card>
 </Columns>
 
 ## Tips for clean reframes
 
-- **Draw a generous marquee.** A crop that's too tight forces the model to invent detail it wouldn't otherwise need to.
-- **Match the scene's aspect ratio.** Your project aspect ratio (16:9, 9:16, and so on) is the dominant signal. A drastically different marquee shape can produce odd compositions.
-- **Reframe one beat at a time before settling on a look.** Once you like a framing, it's easy to apply the same intent to adjacent beats.
-- **Don't reframe to fix an asset.** A reframe won't rescue a bad Actor design. Reshot the Actor, then reframe if you still want a tighter composition.
+- **Draw a generous region.** Too-tight crops force the model to invent detail.
+- **Respect project aspect ratio.** A wildly different marquee shape can produce odd compositions.
+- **Settle one look, then apply nearby.** Once you like a framing, use the same intent on adjacent beats.
+- **Don’t reframe to fix an asset.** A bad cast design needs a reshot at DRB, not another crop.
 
 <Warning>
 **Reframes consume credits**
 
-Every reframe runs a fresh image generation, so it costs credits the same as a new frame. Iterate with intent. Credits are **held** at the start and **released** if generation fails — you're only charged for successful reframes.
+Every successful reframe is a fresh image generation. Credits are **held** at start and **released** if generation fails.
 </Warning>
 
 ## Related
 
 <Columns cols={2}>
-  <Card title="Camera View" href="/user/assets/camera-view">
-    The node that handles framing and re-framing under the hood.
+  <Card title="Camera control" href="/user/assets/camera-view">
+    How framing intent drives a recomposed take.
   </Card>
   <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
-    Single-frame retry and batch regeneration when a frame needs another pass.
+    Re-roll when composition is fine but the take isn’t.
   </Card>
   <Card title="Generating Frames" href="/user/storyboard/generating-frames">
-    How the Storyboard Node produces frames in the first place.
+    How Storyboard produces frames in the first place.
   </Card>
   <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
-    When the problem is the character, not the framing, reshoot the actor.
+    When the problem is the character, not the framing.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Does the crop actually cut pixels from the existing image?**
-No. The crop rectangle is a framing instruction. Ozu regenerates the beat with that instruction, producing a new full-resolution image rather than a cropped version of the old one.
+**Does the crop cut pixels from the existing image?**
+No. It’s a framing instruction. Ozu regenerates a new full-resolution take.
 
-**What happens to the old frame after I reframe?**
-It's replaced by the reframed version in the active sequence. The prior frame is preserved in the node's history so you can roll back if you want to.
+**What happens to the old frame?**
+It’s replaced in the active sequence. Prior takes stay in history so you can roll back.
 
 **Can I reframe the same beat multiple times?**
-Yes. Each reframe spawns a fresh generation with the new framing. Be intentional — every attempt consumes credits on success.
+Yes. Each attempt is a new generation — be intentional with credits.
 
-**Why did my reframe produce an image that's slightly different from the original beyond just framing?**
-The model re-generates from scratch with a new composition in mind, so lighting, pose, and background can shift. If the drift is too much, use a tighter description or a manually placed Camera View with explicit framing instructions.
+**Why did the new image change more than framing?**
+The model regenerates from scratch with a new composition. If drift is too much, try a clearer framing note or a more generous region.
 
-**Can I reframe a binned frame?**
-Restore the frame to the active sequence first, then reframe. Binned frames are preserved but not actively regenerated.
+**Can I reframe a frame I set aside?**
+Restore it to the active sequence first, then reframe.
 
-**Does reframing affect the beat's duration on the Timeline?**
-No. Reframing changes the frame's image, not its timing. Timeline duration, transitions, and order are preserved.
+**Does reframing change duration on the timeline?**
+No. Image changes; timing, transitions, and order in Editing Room stay until you edit them.

@@ -1,99 +1,99 @@
 ---
 title: "Generation Failed"
-description: "Pipeline states explained — what failed means, what error means, when to retry, and what happens to your credits."
+description: "What failed means, what error means, when to retry, and what happens to your credits."
 ---
 
-Every node in Ozu moves through a predictable set of states as it works. Most of the time it runs through them silently and you never look. When something stops, the node's state tells you what happened and what to do next.
+Every generation in Ozu moves through a predictable set of states. Most of the time it runs quietly. When something stops, the status in that **room** tells you what happened and what to do next.
 
-This page maps the states, explains the difference between a **failed** generation and an **error**, and covers how to get unstuck.
+This page maps the states, explains **failed** vs **error**, and covers how to get unstuck.
 
-## The pipeline states
+## Generation states
 
 <Columns cols={2}>
   <Card title="Idle">
-    The node has work to do but hasn't started. Usually waiting on an upstream dependency or on you to trigger it.
+    Work exists but hasn’t started — waiting on an upstream room or on you to trigger it.
   </Card>
   <Card title="Pending">
-    Queued. Credits are being held. The node is waiting its turn.
+    Queued. Credits are being held. Waiting its turn.
   </Card>
   <Card title="Running">
-    The generation is in progress. This can take seconds to minutes depending on the node type.
+    Generation in progress — seconds to minutes depending on the job.
   </Card>
   <Card title="Complete">
-    The node finished successfully. Credits are settled. Output is ready.
+    Finished successfully. Credits settled. Output ready.
   </Card>
 </Columns>
 
-And two states that mean something stopped:
+And two stop states:
 
-- **Failed** — the generation was attempted and didn't succeed. Usually transient.
-- **Error** — the generation couldn't run because of a structural problem in the inputs or dependencies.
+- **Failed** — generation was attempted and didn’t succeed. Often transient.
+- **Error** — generation couldn’t run because something upstream or in the inputs is wrong.
 
-Same visual distinction on the node. Different meanings. Different fixes.
+Same urgency in the UI. Different fixes.
 
 ## Failed versus Error
 
 ### Failed
 
-A **failed** state means the generation started but didn't return a usable output. The common causes are transient and not your fault:
+A **failed** state means the job started but didn’t return usable output. Common causes:
 
-- **Network hiccup** — a request timed out mid-flight
-- **Model rate limit** — the AI provider throttled the request
-- **Provider issue** — the provider's service had a temporary problem
-- **Safety block** — content flagged by the provider (see [Safety Blocks](/user/troubleshooting/safety-blocks/))
+- **Network hiccup** — request timed out
+- **Model rate limit** — provider throttled the request
+- **Provider issue** — temporary service problem
+- **Safety block** — content flagged (see [Safety Blocks](/user/troubleshooting/safety-blocks/))
 
-For failed states, **retry the node**. Most transient failures resolve on a second attempt. Credits from the failed attempt were released — you won't be double-charged.
+For failed states, **retry in that room**. Most transient failures clear on a second attempt. Credits from the failed attempt were released — you won’t be double-charged.
 
 ### Error
 
-An **error** state means the node couldn't even attempt the generation. Something upstream is wrong:
+An **error** state means the job couldn’t even start. Something upstream is wrong:
 
-- **Missing dependency** — an input asset isn't present or hasn't been approved
+- **Missing dependency** — an input look isn’t present or hasn’t been approved
 - **Invalid input** — a required field is blank or malformed
-- **Asset not approved at the Director Review Board** — downstream frames can't run until every asset has passed DRB
-- **Blocked by Storyboard or Timeline state** — the Storyboard Node needs approved assets; the Timeline Node needs rendered frames
+- **Looks not approved at Director Review Board** — Storyboard can’t run until required assets pass DRB
+- **Blocked by an earlier room** — Storyboard needs approved looks; Editing Room needs frames before a full animatic export makes sense
 
-For errors, **fix the underlying problem** before retrying. The node will tell you what's missing — usually in the details panel or as a tooltip on the status icon.
+For errors, **fix the underlying problem** before retrying. The UI usually names what’s missing.
 
 <Tip>
-**Trace the pipeline back**
+**Walk the rooms backward**
 
-If a Storyboard or Timeline node errors, the cause is almost always an upstream node that hasn't completed or an asset that hasn't been approved at the DRB. Follow the edges back on the Flow canvas until you find the source.
+If Storyboard or Editing Room errors, the cause is almost always an earlier room — unapproved looks at DRB, incomplete breakdown, or a failed frame still sitting in Storyboard. Fix the source room, then retry.
 </Tip>
 
 ## What happens to your credits
 
 Credits move through three stages:
 
-1. **Held** when a generation starts — reserved against your balance, not spent
+1. **Held** when a generation starts — reserved, not spent
 2. **Settled** (debited) on a successful complete
 3. **Released** (returned) on failure, error, or safety block
 
-You are never charged for a generation that didn't produce a usable output. If a node fails, its held credits come back to your balance. Your balance indicator in the user menu updates within a few seconds.
+You are never charged for a generation that didn’t produce usable output. Balance updates shortly after a release.
 
 <Note>
-If you retried a generation three times and none succeeded, you weren't charged three times — each failed attempt released its credits before the next one started.
+If you retried three times and none succeeded, you weren’t charged three times — each failed attempt released its hold before the next started.
 </Note>
 
 ## How to retry
 
-Every node has a retry action. The exact control depends on the node, but the pattern is consistent:
+The exact control depends on the room, but the pattern is consistent:
 
-- **Single-frame retry** — regenerate one Frame from the Storyboard Node. Use this for a specific shot that came out wrong.
-- **Asset reshot** — regenerate the underlying Actor, Prop, or Set from its own node. This rebuilds every downstream Frame that uses that asset.
-- **Node retry** — re-run the node from its status indicator. The most common case.
+- **Single-frame retry** — regenerate one frame in Storyboard.
+- **Look reshot** — regenerate an actor, prop, or set, then re-approve at DRB. Downstream frames rebuild on the next Storyboard run.
+- **Room retry** — re-run the failed job from its status control.
 
-If a node keeps failing, treat it as a signal. Two failures in a row can be transient. Five in a row means something about the prompt, the input, or the provider is systematically wrong — adjust before retrying again.
+If a job keeps failing, treat it as a signal. Two failures can be transient. Five in a row means the prompt, input, or provider is systematically wrong — adjust before retrying again.
 
 ## Common scenarios
 
-**A single frame keeps failing.** Try a different prompt wording. If it still fails, the cause is likely a safety block — check the node details for a block reason. See [Safety Blocks](/user/troubleshooting/safety-blocks/).
+**A single frame keeps failing.** Try different wording. If it still fails, check for a safety block. See [Safety Blocks](/user/troubleshooting/safety-blocks/).
 
-**A whole scene errored out.** Walk back through the Flow canvas. Something upstream — usually an unapproved asset — is blocking the run. Approve it at the DRB, then retry.
+**A whole scene errored out.** Walk back through the rooms. Something upstream — usually an unapproved look — is blocking. Approve at DRB, then retry Storyboard.
 
-**The Timeline Node won't render.** It needs every referenced frame to have completed. Find any frame still in failed state, retry it, then re-run the Timeline.
+**Editing Room / export won’t finish the animatic.** Every referenced frame needs a successful take. Find failed frames in Storyboard, retry them, then export again.
 
-**An asset reshot succeeded but old frames still look wrong.** Reshots rebuild downstream frames, but the rebuild is explicit — you'll see the downstream Storyboard Node return to pending while it regenerates the affected frames. Give it a minute, then check.
+**A reshot succeeded but old boards still look wrong.** Downstream rebuild is explicit — Storyboard will regenerate affected frames. Give it a minute, then check.
 
 **Every generation is failing across the project.** Likely a provider-side issue. Wait fifteen minutes and try again. If it persists, contact support.
 
@@ -102,11 +102,11 @@ If a node keeps failing, treat it as a signal. Two failures in a row can be tran
 Most failures resolve with a retry or a small prompt adjustment. Contact support if:
 
 - Every generation across your project has been failing for more than thirty minutes
-- Credits were debited from your balance but the node is marked failed
-- A node's error message doesn't match any of the patterns above
+- Credits were debited but the job is marked failed
+- An error message doesn’t match the patterns above
 - You see repeated errors with no clear upstream cause
 
-To reach support, use the contact channel listed in the Ozu app menu or on the main Ozu website. Include your project name, the node in question, and the approximate time the issue started.
+Email [support@ozu.studio](mailto:support@ozu.studio). Include your project name, which room failed, and roughly when it started.
 
 ## Related
 
@@ -118,29 +118,29 @@ To reach support, use the contact channel listed in the Ozu app menu or on the m
     How credits are held, settled, and released.
   </Card>
   <Card title="Director Review Board" href="/user/assets/director-review-board">
-    The approval gate that blocks downstream generation until assets are signed off.
+    The approval gate that blocks Storyboard until looks are signed off.
   </Card>
-  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
-    How nodes connect and how state propagates through the canvas.
+  <Card title="Wizard phases" href="/user/concepts/pipeline-and-nodes">
+    How the seven rooms unlock and what each owns.
   </Card>
 </Columns>
 
 ## FAQ
 
 **Does a failed generation cost credits?**
-No. Credits are held at the start of a generation and released if it doesn't complete successfully. Your balance is not charged for a failed attempt.
+No. Credits are held at the start and released if the job doesn’t complete successfully.
 
-**What's the difference between failed and error?**
-Failed means the generation ran and didn't succeed — usually transient, usually fixed by retrying. Error means the node couldn't start because an input or dependency is missing — fix the upstream problem first.
+**What’s the difference between failed and error?**
+Failed = ran and didn’t succeed — usually retry. Error = couldn’t start — fix the upstream problem first.
 
-**How many times should I retry before giving up?**
-Two or three retries is reasonable for a transient failure. If it fails five times in a row, the cause is systemic — adjust the prompt, check for a safety block, or contact support.
+**How many times should I retry?**
+Two or three is reasonable for a transient failure. Five in a row means adjust the prompt, check for a safety block, or contact support.
 
 **Can I cancel a running generation?**
-Most nodes let you cancel while running — the node returns to idle and any held credits are released. Nodes near the end of a long generation may complete before the cancel registers.
+When cancel is available, the job returns to idle and held credits release. Jobs near the end of a long run may finish before cancel registers.
 
-**If my internet drops, does my generation survive?**
-The generation itself runs on our side, not yours. You can close the tab, lose connection, and come back — the node keeps running and its state updates when you're back online.
+**If my iPad sleeps or I leave the app, does generation survive?**
+Pipeline work continues server-side. When you return, reconnect — you shouldn’t need to reload the whole project for in-flight jobs to heal. Check the room that was running for updated status.
 
-**I see "credits held" but the node looks idle. Is that a bug?**
-The hold is momentary as the node transitions from pending into running. If held credits persist on an idle node for more than a minute, contact support with the project and node details.
+**I see “credits held” but nothing looks busy. Is that a bug?**
+Holds are brief while a job moves from pending to running. If a hold sits on an idle job for more than a minute, contact support with the project and room.

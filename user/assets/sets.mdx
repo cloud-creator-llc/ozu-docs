@@ -1,68 +1,66 @@
 ---
 title: "Sets"
-description: "Environments and locations that anchor your scenes — interiors, exteriors, and panoramas."
+description: "Environments and locations that anchor your scenes — interiors, exteriors, and wider plates."
 ---
 
-A **Set** is the environment your story happens in. It's one of three asset types alongside [Actors](/user/assets/actors-and-wardrobe/) and [Props](/user/assets/props/), and it does the heavy lifting for location consistency across every frame in a scene.
+A **Set** is the environment your story happens in — one of three look types alongside [Actors](/user/assets/actors-and-wardrobe/) and [Props](/user/assets/props/). Sets do the heavy lifting for location consistency across every frame in a scene.
 
-Sets can be generated as a single **hero image** (the default) or as a **panorama** for more complex establishing shots where you want a wider sense of the space. The right choice depends on how much coverage the scene needs.
+Sets are listed in **Script Breakdown**, approved at **Director Review Board**, and referenced by **Storyboard**. You can generate a single **hero image** (the default) or a wider **panorama** when a scene needs more spatial coverage.
 
-## Generate a Set
+## Generate a set
 
-1. **Open the Set Node.** Ozu creates one for every location surfaced in your script — `INT. KITCHEN`, `EXT. ROOFTOP`, and so on. You can also add Sets manually for unscripted locations.
+1. **Open the set** for a location from breakdown — `INT. KITCHEN`, `EXT. ROOFTOP`, and so on. Add one if a location was missed.
 
-2. **Describe the environment.** Interior or exterior, time of day, lighting, period, and mood. "A cramped Brooklyn walk-up kitchen, late afternoon sun coming through the window, mid-1970s appliances" is a lot more useful than "a kitchen."
+2. **Describe the environment.** Interior or exterior, time of day, lighting, period, mood. “A cramped Brooklyn walk-up kitchen, late afternoon sun, mid-1970s appliances” beats “a kitchen.”
 
-3. **Choose hero or panorama.** A hero image is a single framed view, good for most scenes. A panorama is a wide environmental plate, good for big establishing shots or scenes with a lot of spatial coverage.
+3. **Choose hero or panorama** when offered. Hero = one framed view for most scenes. Panorama = wider plate for big establishing coverage.
 
-4. **Pick a style and aspect ratio.** Style inherits from the project. For Sets, aspect ratio matters more than for other assets — a 16:9 hero image and a 9:16 hero image are composed differently.
+4. **Pick style / aspect** when offered. For sets, aspect ratio shapes composition more than for small props.
 
-5. **Generate.** The image renders in a few seconds.
-
-6. **Approve.** Mark the Set approved so it can pass the [Director Review Board](/user/assets/director-review-board/) and feed the Storyboard Node.
+5. **Generate**, then **approve at Director Review Board**.
 
 
 ## Hero images vs. panoramas
 
 <Columns cols={2}>
   <Card title="Hero image">
-    A single framed view of the location. Fast to generate, simple to iterate on. The right choice for most scenes.
+    A single framed view of the location. Fast to generate, simple to iterate. Right for most scenes.
   </Card>
   <Card title="Panorama">
-    A wider environmental plate that gives the Storyboard Node more spatial range to pull framings from. Useful for big establishing shots or scenes that move significantly through space.
+    A wider environmental plate that gives Storyboard more spatial range. Useful for big establishing shots or scenes that move through space.
   </Card>
 </Columns>
 
 <Tip>
 **Start with a hero image**
 
-Unless your scene obviously needs a panorama, start simple. You can always reshot as a panorama later if a scene turns out to need more environmental coverage.
+Unless the scene obviously needs a panorama, start simple. You can reshot wider later if coverage demands it.
 </Tip>
 
 ## Approve, reject, reshot
 
-Sets move through the same three states as every other asset:
+Same three states as other looks:
 
 - **Pending** — awaiting review.
-- **Approved** — locked in, ready to use downstream.
-- **Rejected** — blocked until regenerated.
+- **Approved** — locked for Storyboard.
+- **Rejected** — blocked until regenerated and re-approved.
 
-**Reshot** the Set from its node to rebuild every frame in the scene that referenced it. Use this when the environment itself is wrong — wrong era, wrong lighting, wrong overall feel. Use single-frame regenerate for a specific frame that misrenders an otherwise correct Set.
+**Reshot** the set when the environment itself is wrong — era, lighting, overall feel. Use single-frame regenerate when one board misrenders an otherwise correct set.
 
-## Tips for grounded Sets
+## Tips for grounded sets
 
 <Columns cols={2}>
   <Card title="Describe lighting and time of day">
-    "Golden hour," "overcast noon," "single practical light, deep shadows." Lighting is the most visible thing in any environment — specify it.
+    “Golden hour,” “overcast noon,” “single practical, deep shadows.” Lighting is the most visible thing in an environment.
   </Card>
-  <Card title="Interior vs. exterior matters">
-    Always say which. Ambiguous prompts produce ambiguous results. "A small chapel" can be inside or outside — tell Ozu which.
+  <Card title="Say interior vs. exterior">
+    Always. “A small chapel” can be either — tell Ozu which.
   </Card>
   <Card title="Anchor the period">
-    "1920s speakeasy." "Mid-century suburban kitchen." "Near-future corporate lobby." Era cues sharpen architecture, materials, and props in one word.
+    “1920s speakeasy.” “Mid-century suburban kitchen.” Era cues sharpen architecture and materials.
   </Card>
   <Card title="Specify mood and texture">
-    "Warm and lived-in." "Clinical and sterile." "Damp concrete, flickering overhead fluorescent." Mood language shapes the entire image.
+    “Warm and lived-in.” “Clinical and sterile.” “Damp concrete, flickering fluorescent.”
   </Card>
 </Columns>
 
@@ -70,35 +68,35 @@ Sets move through the same three states as every other asset:
 
 <Columns cols={2}>
   <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
-    Hero looks and wardrobe variants for your characters.
+    Hero looks and wardrobe variants.
   </Card>
   <Card title="Props" href="/user/assets/props">
-    Single-image assets for the objects your story depends on.
+    Object looks the story depends on.
   </Card>
   <Card title="Director Review Board" href="/user/assets/director-review-board">
-    The approval gate every Set passes through before storyboarding.
+    Approve sets before Storyboard.
   </Card>
   <Card title="Generating Frames" href="/user/storyboard/generating-frames">
-    How your approved Sets feed the Storyboard Node.
+    How approved sets feed Storyboard.
   </Card>
 </Columns>
 
 ## FAQ
 
-**When should I use a panorama instead of a hero image?**
-When a scene covers a lot of spatial ground — a character walking through a long hallway, a crowd scene in a market, a shot that pulls back from a detail to a wide. For tight, contained scenes, a hero image is faster and easier.
+**When should I use a panorama?**
+When a scene covers a lot of ground — a long hallway walk, a market crowd, a pull-back from detail to wide. For tight, contained scenes, a hero image is faster.
 
-**Can one Set be used across multiple scenes?**
-Yes, and it's a good idea when the same location recurs. Wire the same Set Node to each scene that uses it, and every frame will stay visually consistent across them.
+**Can one set serve multiple scenes?**
+Yes — and you should when the same location recurs. Approve once; every frame that uses that set stays visually consistent.
 
-**What if my Set looks different in every frame?**
-Either the Set wasn't approved before the storyboard ran, or different scenes are pulling different Sets. Verify the Set is approved and that every frame that should share a location is wired through the same Set Node.
+**What if my set looks different in every frame?**
+Confirm the set is approved at DRB and that those beats actually share that location. Then regenerate the affected boards.
 
-**Can I upload my own photo or concept art as a Set?**
-Yes. Drag an image onto the Set Node to use it as the hero reference. Useful when you have location scouting photos, a specific painting you want to match, or real-world reference you want the storyboard to respect.
+**Can I upload a photo or concept art?**
+Yes, when the UI accepts a reference — location scout photos, a painting, real-world reference.
 
-**What happens when I reshot a Set?**
-Every frame in every scene that uses the Set rebuilds on the next storyboard run. Use this when you want a global environment change. The old frames are preserved in the node's history.
+**What happens when I reshot a set?**
+Frames in scenes that use the set rebuild on the next Storyboard run. Prior takes stay in history.
 
-**Do Sets consume credits every time I generate?**
-Yes. Credits are **held** when generation starts and **released** if it fails, so only successful generations are charged. Panoramas typically cost slightly more than hero images because of their wider dimensions.
+**Do sets consume credits every generation?**
+Yes. Credits are **held** at start and **released** on failure. Wider panoramas may cost slightly more than hero images when dimensions are larger.

@@ -1,68 +1,76 @@
 ---
 title: "FAQ"
-description: "Frequently asked questions about Ozu."
+description: "Frequently asked questions about Ozu on iPad."
 ---
 
 Quick answers to the questions that come up most often. For deeper explanations, follow the links into the rest of the docs.
 
 ## What is Ozu?
 
-Ozu is an AI-powered pre-production tool for filmmakers. You paste a screenplay and Ozu generates a complete pre-production package: Actors, Props, Sets, a shot-by-shot storyboard of Frames, and a rough-cut Animatic. Script in. Animatic out.
+Ozu is an AI film studio for iPad. Its automated pipeline helps you develop your script, visualize cast, sets, and props, then generate storyboards, video, dialogue, sound effects, and music. Ozu delivers the first cut. You make the final cut.
 
 ## Who is Ozu for?
 
-Filmmakers, directors, animators, and creative professionals who need to visualize a film before they shoot it. Independent filmmakers who can't afford a full art department, and professionals who want faster iteration on pre-production.
+Filmmakers, directors, animators, and creatives who need to see a film before they shoot it — independents without a full art department, and professionals who want faster pre-production iteration.
 
 ## What script formats do you accept?
 
-Standard screenplay format — Final Draft (.fdx), Fountain (.fountain), and plain text. The script should follow standard INT./EXT. scene header conventions. Features, shorts, music video treatments, and commercial scripts all work.
+Final Draft (`.fdx`), Fountain (`.fountain`), and plain text. Standard `INT.` / `EXT.` scene headers help. Features, shorts, music-video treatments, and commercial scripts all work.
 
 ## How does the pipeline work?
 
-Ozu breaks your script into Scenes, Shots, and Beats. Each Beat becomes one Frame in your storyboard. Along the way, Ozu auto-creates Actor, Prop, and Set nodes for every named character, object, and location so your visuals stay consistent across the whole project.
+Work moves through **seven rooms** in the top bar:
 
-For the full walkthrough, see [Getting Started](/user/getting-started/) and [Scene, Shot, Beat](/user/concepts/scene-shot-beat/).
+**Writers' Room → Recording Booth → Script Breakdown → Director Review Board → Storyboard → Editing Room → Export**
 
-## Do I have to use every node?
+Breakdown turns the script into scenes, shots, and beats, plus a parts list (actors, props, sets). You approve looks at Director Review, board every beat in Storyboard, assemble the first cut in Editing Room, then export.
 
-No. The pipeline runs end-to-end from script to Animatic on its own. You can intervene at any node to adjust, reframe, or regenerate — or let Ozu take the whole trip in one pass and review at the end.
+See [Getting Started](/user/getting-started/) and [Wizard phases](/user/concepts/pipeline-and-nodes/).
 
-## Who is Ozu?
+## Do I have to visit every room?
 
-Ozu is the AI assistant director. He reads your script before the pipeline runs, surfaces visual gaps, reviews generated assets against script descriptions, auto-drafts prompts for image generation, and runs quality checks at every stage. He carries the full context of your project across sessions.
+For a full first cut, yes — that’s the critical path. You can move quickly through Recording Booth or keep score light if you’re testing picture. Approving at Director Review unlocks Storyboard right away.
 
-## How does Camera Control work?
+## Who is Ozu (the person in the chat)?
 
-Your approved Set panorama converts to a navigable 3D Gaussian splat. You load into it with familiar 3D viewport controls — orbit, dolly, pan — and frame your shot in real 3D space. Actor pins mark where characters stand. When you capture, the clean screenshot (no UI, no pins) feeds image generation.
+**Ozu** is your Assistant Director — the persona in chat and chrome. He helps workshop the script, keep context across rooms, and push the work forward. The product is also named Ozu; when docs say “chat with Ozu,” they mean the AD.
 
-## How do Credits work?
+## How does camera / reframing work?
 
-Every AI generation operation consumes Credits. Verifying your email on signup grants 200 free Credits — enough to take a short scene from script to storyboard. For ongoing work, paid tiers refill a monthly allowance. See [Credits and Quotas](/user/troubleshooting/credits-and-quotas/) for the full breakdown.
+In **Storyboard**, reframe a beat by drawing the composition you want. Ozu regenerates that take with the new framing — same approved cast and sets. See [Camera control](/user/assets/camera-view/) and [Reframing beats](/user/storyboard/reframing-beats/).
 
-## Do unused Credits carry over?
+## How do credits work?
 
-On the free tier, the 200-Credit grant is one-time and doesn't refill. On paid tiers, the monthly allowance refills each billing period — check the tier details in the upgrade modal inside the app for carry-over rules.
+Every AI generation consumes credits. Managing plans and packs is on the web at [app.ozu.studio](https://app.ozu.studio); creative work stays on the iPad. See [Credits and Quotas](/user/troubleshooting/credits-and-quotas/).
 
-## Can I buy additional Credits?
+## Do unused credits carry over?
 
-Yes. Additional Credits are available as one-time top-up purchases at any time, regardless of your tier.
+Depends on your plan. Check current tier details in the account portal at [app.ozu.studio](https://app.ozu.studio).
+
+## Can I buy additional credits?
+
+Yes. Credit packs are available from the account portal regardless of subscription tier (as offered in the current checkout).
 
 ## Do you use my content to train AI models?
 
-No. Your scripts, generated images, project data, and creative content are never used to train AI models.
+No. Your scripts, generated images, project data, and creative content are not used to train AI models.
 
 ## Do I own the content I generate?
 
 Yes. You own your generated outputs. Ozu does not claim ownership of your characters, storyboards, environments, or other assets.
 
 <Note>
-The copyright status of AI-generated works is still evolving. Check Ozu's [AI Content Policy](https://ozu.studio/legal/ai-content) for the latest guidance.
+The copyright status of AI-generated works is still evolving. Check Ozu’s [AI Content Policy](https://ozu.studio/legal/ai-content) for the latest guidance.
 </Note>
 
 ## What happens if a generation fails?
 
-Ozu doesn't charge you for failed generations. Credits are held when a job starts and released (not debited) if it fails. You'll see a status indicator on the node — retry from there. For common failure modes, see [Generation Failed](/user/troubleshooting/generation-failed/) and [Safety Blocks](/user/troubleshooting/safety-blocks/).
+Failed jobs don’t keep the charge. Credits are held when a job starts and released if it fails. Retry from the room that failed. See [Generation Failed](/user/troubleshooting/generation-failed/) and [Safety Blocks](/user/troubleshooting/safety-blocks/).
 
-## Didn't find your answer?
+## Where did “nodes” and the Flow canvas go?
+
+That was the old web studio. The iPad product is the seven rooms above. Trust the top bar names.
+
+## Didn’t find your answer?
 
 Email [support@ozu.studio](mailto:support@ozu.studio) — we respond within 24 hours on business days.

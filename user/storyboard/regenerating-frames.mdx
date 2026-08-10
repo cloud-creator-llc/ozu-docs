@@ -1,120 +1,116 @@
 ---
 title: "Regenerating Frames"
-description: "Single-frame retry vs. batch regeneration — when to use each, and the difference between regenerating a frame and reshooting an asset."
+description: "Single-beat retry vs. scene-wide regeneration — and how that differs from reshooting a look."
 ---
 
-Regeneration is how you get a second take on a frame that didn't land the first time. Ozu offers two flavors: **single-frame regenerate** and **batch regenerate** (an entire scene at once). Which to pick depends on how broken the grid is.
+Regeneration is a second take on a frame that didn’t land. Ozu offers **single-frame regenerate** and **batch regenerate** (a whole scene). Which to pick depends on how broken the grid is.
 
-Regeneration is also the operation most often confused with [reshot](/user/assets/actors-and-wardrobe/). They do different things. Using the right one will save you credits and time.
+Regeneration is also easy to confuse with [reshot](/user/assets/actors-and-wardrobe/). They do different things. Using the right one saves credits and time.
 
 ## Single-frame vs. batch
 
 <Columns cols={2}>
   <Card title="Single-frame regenerate">
-    Re-roll one frame with the same beat description, shot metadata, and assets. Use when one specific frame is weak but the rest of the scene is fine.
+    Re-roll one frame with the same beat description, shot metadata, and approved looks. Use when one take is weak and the rest of the scene is fine.
   </Card>
   <Card title="Batch regenerate (whole scene)">
-    Re-roll every frame in a scene at once. Use after changing shot cinematography for the scene, swapping a Set, or when the whole scene didn't come together.
+    Re-roll every frame in a scene. Use after changing shot cinematography, swapping a set, or when the whole scene didn’t come together.
   </Card>
 </Columns>
 
-Batch regeneration is faster than regenerating each frame individually, but it charges credits for every frame it runs. Prefer single-frame regeneration when only a handful of beats need another pass.
+Batch is faster than clicking every beat, but it charges for every successful frame. Prefer single-frame when only a handful need another pass.
 
 ## Single-frame regenerate
 
-1. **Open the Storyboard Node** and find the frame you want to re-roll.
+1. **Open Storyboard** and find the frame to re-roll.
 
-2. **Trigger regenerate on that frame.** Right-click it or use the frame's regenerate control.
+2. **Trigger regenerate** on that frame.
 
-3. **Wait for the new image.** The beat regenerates using the same inputs — beat description, shot cinematography, scene context, approved assets.
+3. **Wait for the new image.** Same inputs — beat description, cinematography, scene context, approved looks.
 
-4. **Decide.** Keep the new frame, restore the previous version from history, or regenerate again.
+4. **Decide.** Keep it, restore a prior take from history, or regenerate again.
 
 
-A single-frame regenerate is a clean re-roll. Same inputs, different output. It's the right move when a frame's composition and subject are correct but the execution is off — weak pose, awkward expression, bad background detail, or a generation that just didn't click.
+A single-frame regenerate is a clean re-roll. Right move when composition and subject are correct but execution is off — weak pose, awkward expression, muddy background detail.
 
 ## Batch regenerate
 
-1. **Open the Storyboard Node** for the scene.
+1. **Open Storyboard** for the scene.
 
-2. **Trigger regenerate on the scene.** The batch control appears at the scene level — it runs every beat in the scene through fresh generation.
+2. **Trigger regenerate on the scene.** Every beat runs through fresh generation.
 
-3. **Monitor progress.** Each frame shows its individual status as generation proceeds. Failed beats stay retryable; successful ones update in place.
+3. **Monitor progress.** Each frame shows its own status. Failed beats stay retryable; successful ones update in place.
 
-4. **Review the grid.** Because every frame is new, look for regressions as well as improvements. If a previously good frame comes back worse, regenerate it individually or roll back from history.
+4. **Review the grid.** Look for regressions as well as improvements. If a previously good frame comes back worse, regenerate it alone or roll back from history.
 
 
-Batch regeneration is the right tool after a structural change that affects the whole scene — you changed the Set, adjusted every shot's lens, or rewrote the shot list. Running frame-by-frame in that case is slow; running the scene at once matches your intent.
+Batch is right after a structural change that affects the whole scene — new set look, new lenses across the shot list, rewritten beats.
 
 <Warning>
 **Batch regeneration costs credits per frame**
 
-Running a batch regenerate on a ten-beat scene runs ten generations. Credits are **held** per frame when the job starts and **released** if that frame fails. Only successful frames are charged.
+Ten beats means up to ten generations. Credits are **held** per frame when that job starts and **released** if that frame fails. Only successes are charged.
 </Warning>
 
 ## Regenerate vs. reshot
 
-This is the most important distinction in the storyboard:
-
 <Columns cols={2}>
   <Card title="Regenerate a frame">
-    Re-rolls the **frame** with the same inputs. The Actor, Prop, and Set stay exactly as they were. Use when the problem is the specific rendering of this beat.
+    Re-rolls the **frame** with the same inputs. Actor, prop, and set looks stay. Use when this beat’s rendering is the problem.
   </Card>
-  <Card title="Reshot an asset">
-    Re-generates the **Actor, Prop, or Set** itself. Every frame that used that asset rebuilds on the next storyboard run. Use when the problem is the asset, not the frame.
+  <Card title="Reshot a look">
+    Re-generates the **actor, prop, or set** at Director Review (or earlier). Frames that used that look rebuild on the next Storyboard run. Use when the asset is the problem.
   </Card>
 </Columns>
 
-If you keep regenerating the same beat because the actor's face looks wrong, you're treating a symptom. The cause is the Actor. Reshot the Actor, then regenerate the beat. The frame will inherit the fixed Actor and render correctly in one pass.
+If you keep regenerating because a face looks wrong everywhere, you’re treating a symptom. Reshot the actor, then regenerate. The frame inherits the fixed look.
 
 <Tip>
-**Heuristic: one bad frame or one bad asset?**
+**Heuristic: one bad frame or one bad look?**
 
-If only one frame looks wrong, regenerate that frame. If the same character looks wrong across many frames, reshot the Actor. Match the scope of the fix to the scope of the problem.
+One frame wrong → regenerate that frame. Same character wrong across many frames → reshot the actor. Match the scope of the fix to the scope of the problem.
 </Tip>
 
 ## Iterate purposefully
 
-Every generation consumes credits. A few habits keep that honest:
-
-- **Look at the frame, not just the thumbnail.** A thumbnail can hide issues that a full-size view reveals. Zoom in before deciding to regenerate.
-- **Ask whether the beat description is specific enough.** A vague description produces inconsistent results. Tightening the description is often faster than repeated re-rolls.
-- **Check the shot's cinematography.** If a frame keeps framing wide when you want tight, adjust the shot's lens and angle rather than regenerating the frame alone.
-- **Reshot assets before batch-regenerating.** If the whole scene looks wrong because the Set is wrong, reshot the Set first. Then batch-regenerate the scene once, not twice.
+- **Look full-size, not only the thumbnail.** Thumbnails hide problems.
+- **Tighten the beat description** when re-rolls stay mushy.
+- **Check shot cinematography** if framing keeps landing wide when you want tight.
+- **Reshot looks before batch-regenerating** so you don’t pay twice for a wrong set.
 
 ## Related
 
 <Columns cols={2}>
   <Card title="Generating Frames" href="/user/storyboard/generating-frames">
-    How the Storyboard Node produces frames from beats and assets.
+    How Storyboard produces frames from beats and looks.
   </Card>
   <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
-    The crop marquee tool for changing a frame's composition.
+    Change composition when the take is close.
   </Card>
   <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
-    Reshooting an actor when the character itself is the problem.
+    Reshooting a character when the look is the problem.
   </Card>
   <Card title="Director Review Board" href="/user/assets/director-review-board">
-    The approval gate that catches weak assets before they propagate.
+    Catch weak looks before they spread across boards.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Does regenerating a frame change the beat description?**
-No. The description stays as-is. A regenerate re-runs the same prompt against the model. To change the output's intent, edit the description first, then regenerate.
+**Does regenerating change the beat description?**
+No. Same prompt unless you edit the description first, then regenerate.
 
-**What's the difference between regenerate and reshot?**
-Regenerate re-rolls a single frame with the same inputs. Reshot re-generates an asset (Actor, Prop, or Set) — every frame that used that asset will rebuild on the next storyboard run. Regenerate is per-frame; reshot is global.
+**What’s the difference between regenerate and reshot?**
+Regenerate re-rolls a frame. Reshot changes an actor, prop, or set look — then boards that used it rebuild on the next Storyboard run.
 
-**Does batch regeneration replace my frames even if some were already good?**
-Yes — batch runs every beat in the scene. If you want to preserve specific frames, regenerate the weak ones individually instead.
+**Does batch replace frames that were already good?**
+Yes — batch runs every beat in the scene. Preserve good takes by regenerating only the weak ones.
 
-**What happens to the old version of a regenerated frame?**
-It's preserved in the node's history. You can roll back to a previous generation if the new version is worse.
+**What happens to the old version?**
+It’s preserved in history. Roll back if the new take is worse.
 
-**Why is my regenerated frame almost identical to the one I wanted to replace?**
-The inputs are the same, so the output often is too. To get meaningful variation, edit the beat description, adjust the shot's cinematography, or reshoot the underlying asset — then regenerate.
+**Why is the new frame almost identical?**
+Same inputs, similar output. Edit the beat description, adjust cinematography, or reshot the underlying look — then regenerate.
 
-**Are credits refunded if I don't like the new frame?**
-No. A successful generation is charged whether or not you keep the result. Credits are only **released** (not charged) when a generation fails outright. Iterate with intent.
+**Are credits refunded if I don’t like the new frame?**
+No. Successful generations are charged whether you keep them. Credits are only **released** when generation fails outright.

@@ -1,111 +1,113 @@
 ---
-title: "Timeline Editor Overview"
-description: "Ozu's in-browser editor for turning storyboard frames into a playable animatic with audio, color, and transitions."
+title: "Editing Room"
+sidebarTitle: "Editing Room"
+description: "Assemble the first cut on iPad — picture, dialog, and music on the timeline."
 ---
 
-The **Timeline Node** is Ozu's in-browser video editor. Once your storyboard frames exist, the Timeline turns them into a playable **animatic** — a timed, scored, color-graded rough cut of your scene — and exports it as an MP4.
+**Editing Room** is where your storyboard becomes a playable first cut. Boards land on the **timeline** (the tracks strip inside this room), dialog and music sync under picture, and you trim until the scene plays.
 
-It's a full multi-track editor with playback, scrubbing, and export built in. You never leave the browser.
+Ozu delivers the first cut. You make the final cut elsewhere if you want.
 
-## Opening the Timeline
+## Opening Editing Room
 
-The Timeline Node lives on the Flow canvas, downstream of the Storyboard Node.
+Editing Room unlocks after Storyboard has enough of a first pass to assemble.
 
-1. **Connect a Storyboard Node** to a Timeline Node. The Timeline auto-populates with one clip per beat, in order.
+1. **Open Editing Room** from the top bar.
 
-2. **Double-click the Timeline Node** (or select it and press Space) to open the full editor.
+2. **Picture auto-fills** from Storyboard — one clip per beat, in beat order, using each beat’s estimated duration as a starting length.
 
-3. **The editor fills your browser.** Three regions: the Preview Monitor at the top, the Inspector on the right, and the track stack along the bottom.
-
+3. **Dialog and music** from Recording Booth land on their tracks when those takes are approved.
 
 <Tip>
-**First time in?** Don't touch anything. Hit Space to play. You're watching a rough cut of your storyboard with whatever audio you've wired in. That's your starting point.
+**First time in?** Don’t touch anything. Hit play. You’re watching a rough cut of your boards with whatever audio you’ve already cast. That’s your starting point.
 </Tip>
 
-## What the editor looks like
+## What’s in the room
 
 <Columns cols={2}>
-  <Card title="Preview Monitor">
-    A 16:9 canvas showing whichever frame is under the playhead. Transport bar below it for play, pause, skip, and volume. Timecode readout in `MM:SS.f`.
+  <Card title="Preview">
+    A 16:9 view of whichever frame sits under the playhead. Transport for play, pause, skip, and volume. Timecode in `MM:SS.f`.
   </Card>
   <Card title="Inspector">
-    Properties for whatever's selected — a clip, a transition, a color grade. Context-sensitive: if nothing is selected, it shows export options and timeline settings.
+    Properties for what’s selected — a clip, a transition, a grade. With nothing selected, you get export options and timeline settings.
   </Card>
-  <Card title="Track Stack">
-    The editable workspace. Multiple tracks stacked vertically with a shared timecode ruler and a playhead line running through them.
+  <Card title="Timeline (tracks strip)">
+    The editable workspace. Tracks stacked under a shared timecode ruler, with a playhead running through them.
   </Card>
 </Columns>
 
+The **room** is Editing Room. The **tracks strip** is the timeline. Same stage — two names for two layers of the UI.
+
 ## The track stack
 
-A Timeline has five kinds of tracks:
+The timeline has five kinds of tracks:
 
-- **Primary Video** — your storyboard frames in beat order. Auto-populated.
-- **Alternate Frames** — overlays and cutaways on a secondary track.
-- **Dialogue** — voiceover clips from the Audio Node.
-- **Music** — a score track from the Song Node.
-- **Effects** — transitions, color grades, and keyframe animations layered on video clips.
+- **Primary Video** — storyboard frames in beat order. Auto-populated from Storyboard.
+- **Alternate Frames** — overlays and cutaways on a secondary lane.
+- **Dialogue** — voice and VO from Recording Booth.
+- **Music** — score from Recording Booth.
+- **Effects** — transitions, grades, and motion layered on picture.
 
-Each track has its own lane. Clips on any track can be dragged to reposition, trimmed by dragging edges, or deleted with the **Delete** key. [More on tracks →](/user/timeline/tracks/)
+Clips can be dragged, trimmed at the edges, or removed. [More on tracks →](/user/timeline/tracks/)
 
-## The playhead and export range
+## Playhead and export range
 
-The vertical line running through all tracks is the **playhead**. Drag it to scrub; click anywhere on the timecode ruler to jump.
+The vertical line through the tracks is the **playhead**. Drag it to scrub; tap the ruler to jump.
 
-Every timeline has an **in point** and an **out point** — the range that gets rendered when you export. By default the range covers the whole timeline. Set tighter in/out points to export a single scene or a specific beat range. [Playback controls →](/user/timeline/playback-controls/)
+Every timeline has an **in point** and **out point** — the range that renders on export. By default that covers the whole cut. Tighten in/out to export one scene or a beat range. [Playback controls →](/user/timeline/playback-controls/)
 
-## Rendering to MP4
+## Exporting the cut
 
-When you're happy with the cut, click **Export** in the Inspector.
+When the cut plays the way you want, open **Export** (from this room or the Export phase in the top bar).
 
-1. **Pick a format.** PDF Storyboard, ZIP Frames, or MP4 Animatic.
+1. **Pick a format.** PDF storyboard, ZIP of frames, or MP4 animatic — plus whatever else your project offers.
 
-2. **For MP4**, the export uses your in/out points as the render range. Aspect ratio matches your project setting.
+2. **For MP4**, export uses your in/out range. Aspect ratio matches the project.
 
-3. **The file downloads** when the render completes. Filename is auto-sanitized from your project name.
+3. **Take the file** when the render finishes.
 
 
-Exported MP4s are standard H.264 video — drop them into Premiere, Final Cut, DaVinci Resolve, or any editor for polish. [Export formats →](/user/export/export-formats/)
+Exported MP4s are standard H.264 — drop them into Premiere, Final Cut, Resolve, or any editor for polish. [Export formats →](/user/export/export-formats/)
 
-## Why an editor lives inside Ozu
+## Why Editing Room exists
 
-Most storyboarding tools stop at static frames. Ozu goes one step further: the Timeline is where your frames acquire **timing**, **audio**, and **editorial intent**. A 30-frame storyboard that plays silently for 30 seconds tells you nothing about pacing. The same frames with dialogue, music, and keyframed pans tell you whether the scene actually works.
+Most storyboarding tools stop at stills. Editing Room is where frames get **timing**, **audio**, and editorial intent. A silent strip of boards doesn’t teach pacing. The same boards with dialog, music, and simple motion tell you whether the scene works.
 
-You can export and finish elsewhere — most creators do. The Timeline exists so you can answer the question "does this scene work?" without leaving the app.
+You can export and finish elsewhere — many people do. The room exists so you can answer “does this scene work?” on the iPad before you leave.
 
 ## Related
 
 <Columns cols={2}>
   <Card title="Tracks" href="/user/timeline/tracks">
-    The five track types and how clips move between them.
+    Track types and how clips land from upstream rooms.
   </Card>
   <Card title="Playback Controls" href="/user/timeline/playback-controls">
-    JKL shuttle, snap grid, in/out points, and speed control.
+    Play, scrub, snap, and in/out points.
   </Card>
   <Card title="Color and Effects" href="/user/timeline/color-and-effects">
-    Grades, transitions, keyframes, and Ken Burns presets.
+    Grades, transitions, and motion on picture clips.
   </Card>
   <Card title="Export Formats" href="/user/export/export-formats">
-    PDF Storyboard, ZIP Frames, and MP4 Animatic — what each format is for.
+    PDF, ZIP frames, and MP4 animatic.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Does opening the Timeline cost credits?**
-No. The Timeline is editorial — no generation happens inside it. You only spend credits on image, video, or audio generation upstream.
+**Does opening Editing Room cost credits?**
+No. This room is editorial — no generation runs here. Credits are spent upstream on images, voices, and music.
 
-**Do I need to manually place my storyboard frames on the timeline?**
-No. When a Storyboard Node is connected, the Timeline auto-populates the Primary Video track with one clip per beat, in beat order, using each beat's estimated duration as the initial clip length.
+**Do I place storyboard frames by hand?**
+No. When Storyboard has frames, the Primary Video track fills with one clip per beat in order.
 
-**Can I edit the animatic outside Ozu?**
-Yes. Export as MP4 and open the file in any video editor. The Timeline is optional for anyone who prefers to do editorial work in their own NLE.
+**Can I finish outside Ozu?**
+Yes. Export MP4 (or frames) and open the files in your NLE. Editing Room is optional if you prefer to cut elsewhere.
 
-**What happens if I regenerate a storyboard frame after building the timeline?**
-The Timeline clip updates in place. Your clip timing, transitions, and effects are preserved — only the underlying image changes.
+**What if I regenerate a storyboard frame after I’ve been editing?**
+The clip updates in place. Timing, transitions, and effects stay; only the image changes.
 
-**Can I have more than one Timeline per project?**
-Yes. Each Timeline Node is independent. Many creators use one per scene and a "master" Timeline that combines them.
+**What aspect ratio does the animatic use?**
+Whatever you chose for the project — commonly 16:9, 4:3, 9:16, or 1:1. Frames and MP4 inherit that setting.
 
-**What aspect ratio does the animatic export in?**
-Whatever you chose at project setup — 16:9, 4:3, 9:16, or 1:1. All frames and the MP4 inherit the project's aspect ratio.
+**Is Editing Room the same as “Timeline”?**
+Same stage. **Editing Room** is the phase name in the top bar; **timeline** is the tracks strip inside it.
