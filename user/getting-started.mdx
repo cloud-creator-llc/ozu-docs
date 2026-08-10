@@ -1,96 +1,84 @@
 ---
 title: "Getting Started"
-description: "Your first Ozu project — from script to animatic, step by step."
+description: "Your first Ozu project on iPad — from Writers' Room to Export."
 ---
 
-Ozu turns a written script into a visual pipeline — characters, environments, storyboards, and a finished animatic — using AI models curated for filmmakers. This page walks you through your first project.
+Ozu turns a written script into cast, sets, storyboards, and a first cut — on iPad. This walkthrough follows the seven rooms in the top bar.
 
 ## Before you start
 
-You'll need an account and a script (or a rough scene you want to visualize).
-
-1. **Sign up** at [ozu.studio](https://ozu.studio). Verifying your email grants **200 free credits** — enough to take a short scene from script to storyboard.
-
-2. **Have something to film.** A one-page scene, a draft screenplay, or just a moment you want to see. Fountain, FDX, or plain text all work.
-
+1. **Install Ozu** on your iPad and sign in (or create an account at [app.ozu.studio](https://app.ozu.studio)).
+2. **Have something to film.** A one-page scene, a draft screenplay, or a short moment. Fountain, FDX, or plain text all work.
 
 <Tip>
-**New to writing for visual media?** A clear Action line ("INT. KITCHEN — DAY") and a handful of lines of dialogue are enough. Ozu's AI fills in details you haven't specified, and you can adjust as you go.
+**New to writing for the screen?** A clear Action line (`INT. KITCHEN — DAY`) and a few lines of dialogue are enough. Ozu fills gaps you leave open, and you can revise as you go.
 </Tip>
+
+## The seven rooms
+
+Work moves left to right in the top bar:
+
+**Writers' Room → Recording Booth → Script Breakdown → Director Review Board → Storyboard → Editing Room → Export**
+
+Later rooms unlock as upstream work finishes. Approving at Director Review Board unlocks Storyboard right away — you don’t wait on extra gates after that.
 
 ## Your first project
 
-The creative loop moves through five stages: **Script → Assets → Storyboard → Timeline → Export**. Each stage is a **Node** on the canvas, connected to the next.
-
 1. **Create a project.**
-   From your Projects shelf, click **New Project**. Name it and you'll land on the Flow canvas — an infinite workspace where nodes live.
+   Open Ozu, start a new project, and you’ll land in **Writers' Room**.
 
-2. **Add your script.**
-   Open the **Script Node** and paste or upload your screenplay. Ozu will read it, ask you a few clarifying questions  (the **Ozu consult** step — optional, you can skip), and then analyze the script to extract:
+2. **Writers' Room — get the script right.**
+   Paste or write your screenplay. Chat with **Ozu** (your Assistant Director) to workshop ideas, then commit edits when you’re ready. When the script feels solid, continue to the booth.
 
-   - **Scenes** — distinct story sequences
-   - **Shots** — subdivisions of each scene
-   - **Beats** — the atomic units, one per frame you'll eventually generate
-   - **Actors**, **Props**, and **Sets** — everyone and everything your story needs
+3. **Recording Booth — hear it.**
+   Cast voices, shape dialog, and lay in score / effects so the piece has a sonic spine before the visual breakdown.
 
-   Each beat gets a tag like `1.1.3` (Scene 1, Shot 1, Beat 3). You'll see this notation everywhere.
+4. **Script Breakdown — parts and structure.**
+   Ozu analyzes the script (and audio context) into scenes, shots, and beats, and pulls the cast, props, and sets the story needs. Each beat is tagged like `1.1.3` (Scene 1, Shot 1, Beat 3).
 
-3. **Generate your Assets.**
-   Ozu auto-creates an **Actor**, **Prop**, or **Set** node for every named character, object, and location. Open each one to generate a **hero look** (the canonical image) plus **wardrobe variants** for actors if you need them.
+5. **Director Review Board — approve the looks.**
+   Review actors, props, and sets. Approve what you’ll shoot with. This gate stops a weak design from spreading across every storyboard frame.
 
-   Approve, reject, or reshot any asset. Rejected assets block downstream generation until replaced.
+6. **Storyboard — frame every beat.**
+   Generate one still per beat. Regenerate or reframe individual takes until the boards feel right.
 
-4. **Pass the Director Review Board (DRB).**
-   The **DRB Node** is a quality gate. Every asset must be approved here before the storyboard can run. This prevents a weak actor design from propagating through 50 frames.
+7. **Editing Room — assemble the first cut.**
+   Lay boards on the timeline, sync dialog and music, trim, and play back. The room is **Editing Room**; the tracks strip inside is still “the timeline.”
 
-5. **Generate the Storyboard.**
-   Open the **Storyboard Node**. Ozu generates one **Frame** per beat — organized in a scene/shot/beat grid. Reframe any beat with the crop tool, regenerate individual frames, or batch-regenerate a whole scene.
-
-6. **Assemble the Timeline.**
-   The **Timeline Node** turns your frames into a playable animatic. Arrange beats, add voiceover via the **Audio Node**, add music via the **Song Node**, color-grade per beat, add transitions and keyframes.
-
-   Hit play. Scrub with J/K/L (reverse / pause / play). You're watching a rough cut of your scene.
-
-7. **Export.**
-   From the Timeline, choose your format:
-
-   - **PDF Storyboard** — beats laid out as a printable booklet
-   - **ZIP Frames** — every frame as a separate image
-   - **MP4 Animatic** — the full video with audio, color, and transitions
-
+8. **Export — take it with you.**
+   Deliver a PDF storyboard, a ZIP of frames, an MP4 animatic, or the formats your project offers — then finish elsewhere if you want.
 
 ## What you just made
 
-Ozu produces three distinct things:
-
 <Columns cols={2}>
+  <Card title="Assets">
+    Actors, props, and sets approved at Director Review — reused across beats.
+  </Card>
   <Card title="Frames">
-    A single rendered image for each beat in your script. These are your storyboard panels.
+    One still per beat — your storyboard panels.
   </Card>
   <Card title="Animatic">
-    Your frames strung together into a timed, scored, color-graded video. The rough cut of your scene.
+    Timed picture with dialog and music — the first cut Ozu delivers.
   </Card>
-  <Card title="Assets">
-    The actors, props, and sets you generated along the way — reusable across every scene in the project.
+  <Card title="Export package">
+    Files you can hand to an editor, a producer, or yourself tomorrow.
   </Card>
 </Columns>
 
-## Core concepts worth knowing
-
-You don't need to master these before you start, but they'll make everything else click.
+## Core concepts
 
 <Columns cols={2}>
+  <Card title="Wizard phases" href="/user/concepts/pipeline-and-nodes">
+    How the seven rooms unlock and what each one owns.
+  </Card>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The three levels of hierarchy Ozu uses to organize your story.
+    The hierarchy Ozu uses to organize the story.
   </Card>
   <Card title="Frames & Animatics" href="/user/concepts/frames-and-animatics">
-    What Ozu actually produces — and how the two are related.
-  </Card>
-  <Card title="Pipeline & Nodes" href="/user/concepts/pipeline-and-nodes">
-    Why the canvas is made of connected nodes, and how the pipeline flows.
+    What Ozu produces — and how the two relate.
   </Card>
   <Card title="Credits" href="/user/concepts/credits">
-    How credits work, what each stage costs, and what happens when generation fails.
+    How allocation and packs work on iPad and web.
   </Card>
 </Columns>
 
@@ -99,60 +87,54 @@ You don't need to master these before you start, but they'll make everything els
 <Tip>
 **Start small**
 
-A single scene — 6 to 10 beats — is the fastest way to understand the pipeline without burning through credits. Save the feature-length script for session two.
+A single scene — roughly 6 to 10 beats — teaches the rooms without burning a lot of credits.
 </Tip>
 
 <Tip>
 **Approve before you storyboard**
 
-The hardest lesson is resisting the urge to skip DRB. A disapproved-looking actor will ruin 30 frames. Fix it once, upstream.
+Don’t skip Director Review Board. Fix a weak actor once upstream instead of regenerating thirty frames later.
 </Tip>
 
 <Tip>
-**Reshot vs. regenerate**
+**Fix the source, not every frame**
 
-If a single frame fails, **regenerate** it from the Storyboard Node. If a character or set is wrong everywhere, **reshot** the asset itself from its node — the downstream frames will rebuild with the new look.
+If one frame is off, regenerate that take in Storyboard. If a character is wrong everywhere, change them at Director Review (or earlier) and let downstream work catch up.
 </Tip>
 
 <Warning>
-**Safety blocks are silent sometimes**
+**Safety blocks**
 
-Certain prompts or content may get blocked by an AI provider's safety filter. If a generation fails unexpectedly, check the node for a safety warning and reshot with adjusted wording. [More on safety blocks →](/user/troubleshooting/safety-blocks/)
+Providers sometimes block a prompt. If a generation fails unexpectedly, check for a safety warning and retry with adjusted wording. [More on safety blocks →](/user/troubleshooting/safety-blocks)
 </Warning>
 
 ## Frequently asked questions
 
-**Do I need to know how to use screenwriting software?**
-No. Plain text works. If you have a Fountain or FDX file, Ozu will parse it — but a paragraph of prose describing your scene is also valid input.
+**Do I need screenwriting software?**
+No. Plain text works. Fountain and FDX are fine if you have them.
 
-**How many credits does a typical scene use?**
-It depends on your script length, how many assets Ozu generates, and which models you use for images and video. A 6-beat scene with 2 actors and 1 set usually fits inside the 200-credit free tier with room to spare.
-
-**Can I reuse actors and sets across projects?**
-Assets live inside the project you created them in. Cross-project reuse is on the roadmap.
+**Where do I manage billing?**
+On the web at [app.ozu.studio](https://app.ozu.studio). Creative work stays on the iPad.
 
 **What happens if a generation fails?**
-Ozu doesn't charge you for failed generations. Credits are held when a job starts and released (not debited) if it fails. You'll see a status indicator on the node — retry from there.
+Failed jobs don’t keep the charge. Retry from the room that failed; other work stays put.
 
-**Can I edit the final video outside Ozu?**
-Yes. The MP4 export is a standard H.264 video; open it in Premiere, Final Cut, DaVinci Resolve, or any editor.
-
-**What if I want to skip the AI and just use my own images?**
-Drag any image file onto the canvas — Ozu creates an **Imported Asset** that slots into the pipeline alongside generated ones.
+**Can I finish the cut outside Ozu?**
+Yes. Export an MP4 or frames and open them in Premiere, Final Cut, Resolve, or whatever you use.
 
 ## Where to next
 
 <Columns cols={2}>
-  <Card title="Write your script" href="/user/script/writing-your-script">
-    Script formats Ozu accepts, and tips for making analysis more accurate.
+  <Card title="Writers' Room" href="/user/script/writing-your-script">
+    Formats Ozu accepts and how to get cleaner analysis.
   </Card>
-  <Card title="Design your actors" href="/user/assets/actors-and-wardrobe">
-    Hero look, wardrobe variants, and how to keep a character consistent across scenes.
+  <Card title="Director Review" href="/user/assets/director-review-board">
+    Approving cast, props, and sets before Storyboard.
   </Card>
-  <Card title="Generate frames" href="/user/storyboard/generating-frames">
-    How the Storyboard node turns beats into visuals, and how to reframe or regenerate.
+  <Card title="Storyboard frames" href="/user/storyboard/generating-frames">
+    Generating, regenerating, and reframing beats.
   </Card>
-  <Card title="Edit the timeline" href="/user/timeline/editor-overview">
-    Tracks, playback controls, color grading, transitions, and keyframes.
+  <Card title="Editing Room" href="/user/timeline/editor-overview">
+    Timeline tracks, playback, and first-cut assembly.
   </Card>
 </Columns>

@@ -1,95 +1,55 @@
 ---
 title: "How It Works"
-description: "A conceptual walk through Ozu's pipeline — how a script turns into a finished animatic, stage by stage."
+description: "How a script becomes a first cut on iPad — room by room."
 ---
 
-Ozu turns a script into a playable animatic by running it through a sequence of stages. Each stage has a single job, produces structured output, and hands off cleanly to the next. This page walks through the full flow without getting technical — what happens, why, and what you see along the way.
+Ozu runs your project through seven rooms on iPad. Each room has one job, leaves structured work for the next, and lets you go back without starting over.
 
-## The five stages
+## The seven rooms
 
-The pipeline is **Script → Assets → Storyboard → Timeline → Export**. Each stage is one or more Nodes on the Flow canvas.
+**Writers' Room → Recording Booth → Script Breakdown → Director Review Board → Storyboard → Editing Room → Export**
 
 <Columns cols={2}>
-  <Card title="1. Script">
-    The Script Node reads your screenplay, optionally runs the Ozu consult, and extracts Scenes, Shots, Beats, and every Actor / Prop / Set the story needs.
+  <Card title="1. Writers' Room">
+    Write or paste the screenplay. Workshop with Ozu, commit changes, and lock a version worth breaking down.
   </Card>
-  <Card title="2. Assets">
-    Actor, Prop, and Set nodes auto-spawn from the script. Each generates a hero look — the canonical image of that character, object, or location — plus wardrobe variants as needed. The DRB Node approves everything before storyboarding begins.
+  <Card title="2. Recording Booth">
+    Cast voices, shape dialog, and add score / effects so picture isn’t built in silence.
   </Card>
-  <Card title="3. Storyboard">
-    The Storyboard Node reads the approved assets and generates one frame per beat. Frames are laid out in a scene/shot/beat grid. Reframe, reshot, or reshuffle any of them.
+  <Card title="3. Script Breakdown">
+    Scenes, shots, beats, plus the actors, props, and sets the story needs.
   </Card>
-  <Card title="4. Timeline">
-    The Timeline Node assembles frames into a playable animatic. Audio and Song nodes feed voiceover and music into it. Color, transitions, and keyframes all live here.
+  <Card title="4. Director Review Board">
+    Approve looks before storyboard burns credits on the wrong design.
   </Card>
-  <Card title="5. Export">
-    The Export Node packages the final deliverable — a PDF Storyboard, a ZIP of frame images, or an MP4 Animatic. All standard file formats, editable in the tools you already use.
+  <Card title="5. Storyboard">
+    One still per beat. Regenerate or reframe takes until the boards hold.
+  </Card>
+  <Card title="6. Editing Room">
+    Assemble the animatic on the timeline — picture, dialog, music, playback.
+  </Card>
+  <Card title="7. Export">
+    PDF storyboard, frame ZIP, MP4 animatic, and other deliverables — standard files you can finish elsewhere.
   </Card>
 </Columns>
 
-## How data flows
+## How work flows
 
-The pipeline's underlying principle is simple: **every stage produces structured output. Every downstream stage reads from that output.**
+Each room produces something the next room can read. Open Breakdown and you’ll see the hierarchy. Open Director Review and you’ll see the looks. Open Storyboard and you’ll see which assets a frame used.
 
-That has one useful consequence: you can inspect and edit everything. Open the Script Node and you can see every scene, shot, and beat it extracted. Open a Storyboard frame and you can see which Actor and Set it referenced. Open the Timeline and you can see the sequence clip-by-clip.
+No black box: when something’s wrong, fix it in the room that owns it.
 
-No black boxes. If something came out wrong, you find the stage where it went wrong and fix it there.
+### Looks are reusable
 
-### Assets are reusable
+An approved actor (or prop, or set) is the source for every beat that needs them. Change the look upstream; downstream frames pick it up on the next generation.
 
-When an Actor is generated, their hero look is saved to the project. Every storyboard frame that features that Actor references the same underlying image. Update the Actor and every frame that used them rebuilds with the new look — automatically.
+### Partial re-runs stay cheap
 
-The same holds for Props and Sets. Build once; use everywhere.
-
-### Partial re-runs are cheap
-
-Changing a single Actor doesn't re-render the whole storyboard. Only the frames that use that Actor rebuild. Changing a single frame doesn't touch any of the others. The pipeline is designed so your creative changes have small, predictable costs.
-
-## What each stage actually does
-
-### Script
-
-The Script Node takes your input — Fountain, FDX, plain text, or a paragraph of prose — and runs it through analysis. Out comes a structured breakdown: scenes, shots inside each scene, beats inside each shot. Every named character, object, and location gets a node.
-
-If you run the Ozu consult first, the analysis is sharpened by your answers to its clarifying questions.
-
-<Tip>
-**Think of Script as the blueprint.** Everything downstream is built from this structured output. Cleaner structure upstream means cleaner assets, cleaner storyboards, and less rework.
-</Tip>
-
-### Assets
-
-The Actor, Prop, and Set nodes each generate a hero look plus optional variants. You review, reshot, or approve each one.
-
-The DRB Node — Director Review Board — is the gate that separates assets from storyboarding. An Actor has to be approved before the storyboard can use them. This prevents a weak design from propagating through fifty frames.
-
-### Storyboard
-
-The Storyboard Node reads the DRB's approved assets, plus the scene-shot-beat structure from the script, and generates one frame per beat. Frames are organized in a grid — scenes across the top, shots within each scene, beats within each shot.
-
-You can reshot any single frame, reframe it by cropping (which spawns a Camera View node), or batch-regenerate an entire shot.
-
-### Timeline
-
-The Timeline Node is the editor. Drag frames into the right order. Adjust durations. Add voiceover (Audio Node) and music (Song Node). Color-grade per beat. Add transitions and keyframes.
-
-Hit play — with J/K/L for reverse/pause/play — and you're watching your scene for the first time.
-
-### Export
-
-The Export Node packages the final deliverable. Three formats:
-
-- **PDF Storyboard** — every frame laid out as a printable booklet.
-- **ZIP Frames** — each frame as a separate image file.
-- **MP4 Animatic** — the full video, H.264, with audio and color baked in.
-
-All three are standard file formats. Open them in whatever tool you prefer — Premiere, Final Cut, DaVinci Resolve, or any PDF reader.
+Changing one actor doesn’t re-render the whole film. Changing one beat doesn’t invalidate the cut. Costs stay close to the work you actually changed.
 
 ## You can always go back
 
-A key property of the pipeline: **nothing is final until you export**. Change the script mid-project and the pipeline rebuilds what it needs to. Reshot an Actor and downstream frames update. Reorder scenes in the script and the Timeline picks up the new order on the next play.
-
-The pipeline is a living structure. You shape it as you go.
+Nothing is final until you export. Revise the script, re-approve a look, or rebuild a board — later rooms re-read what changed. Approving at Director Review unlocks Storyboard immediately so you’re not stuck after sign-off.
 
 ## Related
 
@@ -97,33 +57,30 @@ The pipeline is a living structure. You shape it as you go.
   <Card title="Philosophy" href="/about/philosophy">
     The creative thesis behind the pipeline.
   </Card>
-  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
-    A user-focused mental model for the Flow canvas.
+  <Card title="Wizard phases" href="/user/concepts/pipeline-and-nodes">
+    Unlock rules and what each room owns.
   </Card>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The structural hierarchy that runs through every stage.
+    The hierarchy that runs through every room.
   </Card>
   <Card title="Getting Started" href="/user/getting-started">
-    Walk through the whole pipeline with your own first project.
+    Walk the rooms with your first short scene.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Do I have to go through all five stages?**
-No. A minimal project is Script → Storyboard → Timeline → Export. Audio and Song nodes are optional. Small tests can skip the DRB if you're just exploring.
+**Do I have to use every room?**
+A full first cut uses the whole path. You can keep Booth light for a picture-only test, but Breakdown → Review → Storyboard is where consistency comes from.
 
-**What if I want to jump straight to the storyboard?**
-You can. Connect the Script Node to the Storyboard Node with no asset nodes in between, and the Storyboard will generate using whatever visual inference it can manage. It won't be as consistent as a full asset-driven run, but it's fast.
+**Can I jump ahead?**
+Later rooms stay locked until upstream work is ready. That’s intentional — it keeps boards from running on unapproved cast.
 
-**Does editing one stage break the stages after it?**
-No. Downstream stages re-read their inputs on the next run and rebuild only what changed. A reshot Actor doesn't invalidate the storyboard — it updates the frames that used that Actor.
+**Does editing one room break the ones after it?**
+No. Downstream rooms rebuild what changed on the next run.
 
 **Can I save and come back later?**
-Yes. Every node persists its state. Close the tab, reopen the project a week later, and your pipeline is exactly where you left it.
+Yes. Project state persists. Relaunch the app and you’re in the same lot.
 
-**What happens if a generation fails partway through?**
-Credits for the failed generation are released — you're not charged. The node shows an error state; you retry when you're ready. Other work in the pipeline is unaffected.
-
-**Can I run the pipeline on a long script?**
-Yes. Longer scripts take longer to analyze and cost more credits, but the pipeline scales. Some creators start with a single scene to test their settings, then run the full script once they're happy.
+**Where do I pay or buy credits?**
+On the web portal at [app.ozu.studio](https://app.ozu.studio).

@@ -1,139 +1,102 @@
 ---
-title: "Pipeline and Nodes"
-description: "Ozu's Flow canvas is a chain of connected Nodes — the pipeline that carries your script all the way to a finished animatic."
+title: "Wizard phases"
+sidebarTitle: "Wizard phases"
+description: "Ozu’s iPad pipeline is seven rooms in the top bar — from Writers' Room to Export."
 ---
 
-Every project in Ozu is built as a **pipeline** — a sequence of connected **Nodes** on the Flow canvas. The script is the first node; the export is the last. Everything in between is made of nodes wired together, each one responsible for a single piece of the work.
+Every project walks a **wizard**: seven rooms across the top of the iPad app. You don’t wire a graph. You finish a room, unlock the next, and keep shaping the film.
 
-## The Flow canvas
+## The seven rooms
 
-Open a project and you land on the Flow canvas. It's an infinite workspace where nodes live. Pan, zoom, select, connect — the same way you'd work in a node-based tool for compositing or audio.
-
-Each node does one thing. Nodes connect sequentially: the output of one becomes the input of the next. Work flows left to right in the default layout, but you can arrange the canvas however you want.
+| Order | Room | Job |
+|---|---|---|
+| 1 | **Writers' Room** | Write, paste, and workshop the script with Ozu |
+| 2 | **Recording Booth** | Cast voices, dialog, score, and effects |
+| 3 | **Script Breakdown** | Scenes, shots, beats, and the parts list |
+| 4 | **Director Review Board** | Approve actors, props, and sets |
+| 5 | **Storyboard** | One still per beat |
+| 6 | **Editing Room** | Assemble the first cut on the timeline |
+| 7 | **Export** | Deliver PDF, frames, MP4, and related packages |
 
 <Tip>
-**Think of the pipeline like an assembly line.** The script enters at one end, assets get built in the middle, and an exported animatic comes out the other side. Every station on the line is a node, and you can rework any station without tearing down the rest.
+**Think of it as a studio lot.** Each room has one job. You can go back and rework a room without throwing away the whole film — downstream stages re-read what changed.
 </Tip>
 
-## What a Node is
+## How unlock works
 
-A **Node** is a stage on the canvas. Every node follows the same contract:
+- Rooms open in order as upstream work completes.
+- **Director Review Board → Approve** unlocks **Storyboard** immediately. Don’t over-block yourself after sign-off.
+- **Editing Room** and **Export** open once storyboard has enough of a first pass to assemble and deliver.
 
-- It accepts specific inputs from upstream nodes.
-- It performs a single defined function.
-- It produces outputs that downstream nodes can use.
+You can revisit earlier rooms anytime. Changing an approved look or a script beat updates what depends on it on the next run — you don’t rebuild the universe by hand.
 
-Nodes don't reach outside their inputs for data. If a wire is missing, the downstream node doesn't get that piece of information — you have to connect it.
+## What each room owns
 
-## The pipeline stages
+### Writers' Room
+Your screenplay lives here. Chat with Ozu to clarify tone, world, and gaps; commit edits when you’re ready. This is the blueprint everything else reads.
 
-The end-to-end flow moves through five stages: **Script → Assets → Storyboard → Timeline → Export**. Each stage is represented by one or more nodes.
+### Recording Booth
+Audio before (and alongside) picture thinking: voice casting, dialog stems, score, and effects so breakdown and edit aren’t guessing the soundtrack from silence.
 
-<Columns cols={2}>
-  <Card title="1. Script">
-    The Script Node reads your screenplay, optionally runs an Ozu consult, and extracts scenes, shots, beats, and every Actor / Prop / Set that appears in the story.
-  </Card>
-  <Card title="2. Assets">
-    Actor, Prop, and Set nodes auto-spawn from the Script Node. Each one generates a hero look and variants. The DRB Node gates them for approval before anything moves forward.
-  </Card>
-  <Card title="3. Storyboard">
-    The Storyboard Node reads approved assets and generates one frame per beat. You can reframe, reshot, or reshuffle frames here.
-  </Card>
-  <Card title="4. Timeline">
-    The Timeline Node assembles frames into a playable animatic. Audio and Song nodes feed voiceover and music into it; color, transitions, and keyframes live here too.
-  </Card>
-  <Card title="5. Export">
-    The Export Node packages everything — PDF Storyboard, ZIP Frames, or MP4 Animatic. Pick the format and download.
-  </Card>
-</Columns>
+### Script Breakdown
+Structured output: scenes → shots → beats, plus actors, props, and sets. Beat tags like `1.1.3` show up across Storyboard and Editing Room.
 
-## Node types
+### Director Review Board
+The quality gate for looks. Approve cast, props, and sets before boards burn credits on a wrong face or location.
 
-Ozu ships with these node types today:
+### Storyboard
+Picture for every beat. Regenerate or reframe individual takes; keep continuity by fixing sources upstream when something is wrong everywhere.
 
-| Node | Role |
-|---|---|
-| **Script** | Analyzes your screenplay and spawns downstream assets |
-| **Actor** | A character — with a hero look and optional wardrobe variants |
-| **Prop** | A physical object that appears in your story |
-| **Set** | A location or environment |
-| **DRB** (Director Review Board) | Approval gate — every asset must pass here before storyboarding |
-| **Storyboard** | Generates one rendered frame per beat |
-| **Timeline** | Assembles frames into a playable animatic |
-| **Audio** | Voiceover, dialogue, sound effects |
-| **Song** | Music with BPM and synced lyrics |
-| **Camera View** | Handles reframing — spawns automatically when you crop a frame |
-| **Export** | Packages the final delivery |
+### Editing Room
+The NLE-style cut: picture against dialog and music, trims, playback. The **room** is Editing Room; the **tracks strip** is still called the timeline.
 
-### Coming soon
+### Export
+Package what you’ll hand off — storyboard PDF, frame ZIP, animatic MP4, and other deliverables as they appear in the app.
 
-<Note>
-These node types are in development — docs are here for reference as the features land.
-</Note>
-
-- **Prompt Node** — a standalone prompt holder that can be wired into any asset node as a text input.
-- **Placeholder Node** — a slot for an asset you haven't generated yet, so you can scaffold a pipeline before the work is done.
-- **Reference Node** — a mood-board-style node that holds reference images for asset generation.
-
-## Connections
-
-Nodes connect by **wires** from output to input. A connection tells a downstream node, "this upstream data is available to you."
-
-A few rules worth knowing:
-
-- **Every wire matters.** The Storyboard Node only sees Actors that are wired into it. An unconnected Actor is invisible to the storyboard even though it lives in the same project.
-- **Wires are typed.** The Script Node outputs asset data; the Storyboard Node only accepts asset and scene data. The canvas won't let you make a meaningless connection.
-- **Upstream changes propagate downstream.** If you reshot an Actor, the Storyboard Node knows on its next run to use the new version.
-
-## Why a pipeline?
-
-Three reasons the pipeline paradigm is worth the extra structure:
+## Why rooms instead of a blank canvas
 
 <Columns cols={2}>
-  <Card title="Reproducibility">
-    Every stage produces structured, human-readable output. You can open any node and see exactly what went in and what came out. No black boxes.
+  <Card title="Clear next step">
+    The top bar always shows where you are and what’s still locked.
   </Card>
   <Card title="Partial re-runs">
-    Change an Actor's wardrobe? Only the frames that feature that Actor rebuild. The rest of the storyboard stays intact. Credits stay on the work that actually changed.
+    Fix one actor or one beat; rebuild only what that change touches.
   </Card>
-  <Card title="Asset reuse">
-    Actors, Props, and Sets live as their own nodes. One Actor, wired into every scene they appear in, keeps the character consistent across the whole project.
+  <Card title="Consistent cast & world">
+    Looks approved at Director Review carry through every frame that uses them.
+  </Card>
+  <Card title="First cut, not final cut">
+    Ozu delivers a cut you can play and export. You finish taste elsewhere if you want.
   </Card>
 </Columns>
 
 ## Related
 
 <Columns cols={2}>
+  <Card title="Getting Started" href="/user/getting-started">
+    Walk the seven rooms with a short first scene.
+  </Card>
   <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
-    The hierarchy the pipeline uses to organize everything downstream.
+    The hierarchy breakdown produces.
   </Card>
   <Card title="Frames and Animatics" href="/user/concepts/frames-and-animatics">
-    What the pipeline actually produces at the end.
+    What Storyboard and Editing Room produce.
   </Card>
   <Card title="Credits" href="/user/concepts/credits">
-    How generation at each pipeline stage is billed.
-  </Card>
-  <Card title="Getting Started" href="/user/getting-started">
-    The fastest route through the pipeline, end-to-end.
+    How generation is billed across rooms.
   </Card>
 </Columns>
 
 ## FAQ
 
-**Do I have to use every node type?**
-No. A minimal project is Script → Storyboard → Timeline → Export. Audio, Song, and Camera View are optional. Actor/Prop/Set nodes only exist if your script needs them.
+**Do I have to visit every room?**
+For a full first cut, yes — that’s the critical path. You can still move quickly through Booth or keep score light if you’re testing picture.
 
-**Can a node have more than one input or output?**
-Yes. The Storyboard Node typically has many inputs — every Actor, Prop, Set, and the Script Node wire into it. The Timeline Node reads from the Storyboard, Audio, and Song nodes.
+**Can I go back after I unlock Storyboard?**
+Yes. Unlock means “available,” not “frozen.”
 
-**What happens if I delete a node mid-pipeline?**
-Anything downstream loses that input. If you delete an Actor, the Storyboard frames that featured them will need to be reshot with a replacement. Ozu warns you before a destructive delete.
+**Where did “nodes” and the Flow canvas go?**
+That was the old web studio. The iPad product is the wizard rooms above. Some deeper docs may still say “node” until they’re rewritten — trust the top bar names.
 
-**Can I run nodes in parallel?**
-Yes. Asset nodes (Actors, Props, Sets) can all generate at the same time. The Storyboard Node waits until its upstream assets are approved via the DRB. The canvas handles scheduling for you.
-
-**Do I need to understand graphs or programming to use the Flow canvas?**
-No. If you can drag a line from one box to another, you can use the canvas. The pipeline structure is there when you need it and out of the way when you don't.
-
-**Why are Prompt, Placeholder, and Reference nodes listed if they're not live?**
-Because they're coming soon and this page will be a reference when they ship. Until then, you won't see them in the node picker.
+**Is Editing Room the same as Timeline?**
+Same stage. **Editing Room** is the phase name; **timeline** is the track UI inside it.

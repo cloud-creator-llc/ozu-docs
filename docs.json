@@ -24,7 +24,7 @@
         ]
       },
       {
-        "group": "Script",
+        "group": "Writers' Room",
         "pages": [
           "user/script/writing-your-script",
           "user/script/ozu-consult",
@@ -32,7 +32,7 @@
         ]
       },
       {
-        "group": "Assets",
+        "group": "Cast & sets",
         "pages": [
           "user/assets/actors-and-wardrobe",
           "user/assets/props",
@@ -51,14 +51,14 @@
         ]
       },
       {
-        "group": "Audio",
+        "group": "Recording Booth",
         "pages": [
           "user/audio-and-music/audio-node",
           "user/audio-and-music/song-node"
         ]
       },
       {
-        "group": "Timeline",
+        "group": "Editing Room",
         "pages": [
           "user/timeline/editor-overview",
           "user/timeline/tracks",
