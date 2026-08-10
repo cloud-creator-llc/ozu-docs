@@ -1,13 +1,31 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "name": "Ozu",
   "colors": {
-    "primary": "#C4B5A0",
-    "light": "#E8DCC8",
-    "dark": "#8A7B66"
+    "primary": "#ec3013",
+    "light": "#ff5a3d",
+    "dark": "#c42810"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/favicon.png",
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "background": {
+    "decoration": "gradient",
+    "color": {
+      "light": "#f3f2f2",
+      "dark": "#0e0d0c"
+    }
+  },
+  "fonts": {
+    "family": "Archivo",
+    "heading": {
+      "family": "Archivo",
+      "weight": 700
+    }
+  },
   "navigation": {
     "groups": [
       {
@@ -96,8 +114,9 @@
     ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png",
+    "href": "https://ozu.studio"
   },
   "navbar": {
     "links": [
