@@ -7,7 +7,7 @@ When the Script Node finishes reading your script, it produces a structured brea
 
 ## What analysis produces
 
-<Cards>
+<Columns cols={2}>
   <Card title="Scenes">
     Distinct story sequences extracted from scene headings and structural context. Each scene has a location, time of day, and a list of the characters who appear.
   </Card>
@@ -20,7 +20,7 @@ When the Script Node finishes reading your script, it produces a structured brea
   <Card title="Actor / Prop / Set nodes">
     Every named character, object, and location gets its own node on the Flow canvas — auto-spawned, ready to generate.
   </Card>
-</Cards>
+</Columns>
 
 ## The results view
 
@@ -52,7 +52,7 @@ Nothing in the results view has been rendered yet. This is structure only — th
 
 The QC Log is Ozu's analysis checklist. If anything in your script was ambiguous or under-specified, it shows up here.
 
-<Cards>
+<Columns cols={2}>
   <Card title="Ambiguous references">
     A character named "the detective" who's otherwise unnamed, or a prop called "the artifact" without a description. Ozu still creates nodes for these, but flags them for your review.
   </Card>
@@ -62,7 +62,7 @@ The QC Log is Ozu's analysis checklist. If anything in your script was ambiguous
   <Card title="Orphan entities">
     Anything referenced in dialogue or action but never introduced — a name that appears once in passing, for example. You decide whether to add the entity or edit the reference.
   </Card>
-</Cards>
+</Columns>
 
 You don't have to fix every QC issue. The log is advisory — Ozu will still generate with what it has, but cleaning up flagged items produces better downstream results.
 
@@ -102,28 +102,20 @@ If you want a production-planning view of everything your script requires — gr
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Writing Your Script"
-    href="/user/script/writing-your-script/"
-    description="Formats and conventions that produce cleaner analysis results."
-  />
-  <LinkCard
-    title="Ozu Consult"
-    href="/user/script/ozu-consult/"
-    description="The optional clarifier that sharpens results before analysis runs."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The three-level hierarchy the results view is built around."
-  />
-  <LinkCard
-    title="Pipeline and Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="What happens after you tap Create Asset Nodes."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Writing Your Script" href="/user/script/writing-your-script">
+    Formats and conventions that produce cleaner analysis results.
+  </Card>
+  <Card title="Ozu Consult" href="/user/script/ozu-consult">
+    The optional clarifier that sharpens results before analysis runs.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The three-level hierarchy the results view is built around.
+  </Card>
+  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
+    What happens after you tap Create Asset Nodes.
+  </Card>
+</Columns>
 
 ## FAQ
 

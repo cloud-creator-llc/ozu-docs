@@ -11,14 +11,14 @@ One Storyboard Node binds to one Scene. A project with six scenes has six Storyb
 
 The Storyboard Node only runs when two conditions are met:
 
-<Cards>
+<Columns cols={2}>
   <Card title="The Script Node has analyzed your script">
     Scenes, Shots, and Beats exist. Each Beat has a description and a `Scene.Shot.Beat` tag like `1.2.3`.
   </Card>
   <Card title="The DRB has approved the assets">
     Every Actor, Prop, and Set wired to this scene is in the approved state. Pending or rejected assets block generation.
   </Card>
-</Cards>
+</Columns>
 
 If either is missing, the node tells you what's still needed and waits.
 
@@ -69,7 +69,7 @@ Each beat has its own status indicator while the scene is generating. If one fra
 
 Once frames exist, you have three kinds of moves:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Reframe">
     Crop the frame with the marquee tool to re-compose it. Spawns a [Camera View](/user/assets/camera-view/) and regenerates the beat. [How to reframe →](/user/storyboard/reframing-beats/)
   </Card>
@@ -79,7 +79,7 @@ Once frames exist, you have three kinds of moves:
   <Card title="Bin">
     Move a frame out of the active sequence without deleting it. Binned frames stay in the scene's history and can be restored later.
   </Card>
-</Cards>
+</Columns>
 
 Frames in the active sequence flow forward to the Timeline in beat order. Binned frames stay in the project's asset bin so you can drag them back if you change your mind.
 
@@ -95,28 +95,20 @@ This means you can run a scene without worrying that a failed frame costs you an
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Reframing Beats"
-    href="/user/storyboard/reframing-beats/"
-    description="The crop marquee tool and how Camera View regenerates a beat with new framing."
-  />
-  <LinkCard
-    title="Regenerating Frames"
-    href="/user/storyboard/regenerating-frames/"
-    description="Single-frame retry vs. batch regeneration — when to use each."
-  />
-  <LinkCard
-    title="Director Review Board"
-    href="/user/assets/director-review-board/"
-    description="The approval gate that must pass before the Storyboard Node can run."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The hierarchy the Storyboard Node operates on."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
+    The crop marquee tool and how Camera View regenerates a beat with new framing.
+  </Card>
+  <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
+    Single-frame retry vs. batch regeneration — when to use each.
+  </Card>
+  <Card title="Director Review Board" href="/user/assets/director-review-board">
+    The approval gate that must pass before the Storyboard Node can run.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The hierarchy the Storyboard Node operates on.
+  </Card>
+</Columns>
 
 ## FAQ
 

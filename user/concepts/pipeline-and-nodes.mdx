@@ -29,7 +29,7 @@ Nodes don't reach outside their inputs for data. If a wire is missing, the downs
 
 The end-to-end flow moves through five stages: **Script → Assets → Storyboard → Timeline → Export**. Each stage is represented by one or more nodes.
 
-<Cards>
+<Columns cols={2}>
   <Card title="1. Script">
     The Script Node reads your screenplay, optionally runs an Ozu consult, and extracts scenes, shots, beats, and every Actor / Prop / Set that appears in the story.
   </Card>
@@ -45,7 +45,7 @@ The end-to-end flow moves through five stages: **Script → Assets → Storyboar
   <Card title="5. Export">
     The Export Node packages everything — PDF Storyboard, ZIP Frames, or MP4 Animatic. Pick the format and download.
   </Card>
-</Cards>
+</Columns>
 
 ## Node types
 
@@ -89,7 +89,7 @@ A few rules worth knowing:
 
 Three reasons the pipeline paradigm is worth the extra structure:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Reproducibility">
     Every stage produces structured, human-readable output. You can open any node and see exactly what went in and what came out. No black boxes.
   </Card>
@@ -99,32 +99,24 @@ Three reasons the pipeline paradigm is worth the extra structure:
   <Card title="Asset reuse">
     Actors, Props, and Sets live as their own nodes. One Actor, wired into every scene they appear in, keeps the character consistent across the whole project.
   </Card>
-</Cards>
+</Columns>
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The hierarchy the pipeline uses to organize everything downstream."
-  />
-  <LinkCard
-    title="Frames and Animatics"
-    href="/user/concepts/frames-and-animatics/"
-    description="What the pipeline actually produces at the end."
-  />
-  <LinkCard
-    title="Credits"
-    href="/user/concepts/credits/"
-    description="How generation at each pipeline stage is billed."
-  />
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="The fastest route through the pipeline, end-to-end."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The hierarchy the pipeline uses to organize everything downstream.
+  </Card>
+  <Card title="Frames and Animatics" href="/user/concepts/frames-and-animatics">
+    What the pipeline actually produces at the end.
+  </Card>
+  <Card title="Credits" href="/user/concepts/credits">
+    How generation at each pipeline stage is billed.
+  </Card>
+  <Card title="Getting Started" href="/user/getting-started">
+    The fastest route through the pipeline, end-to-end.
+  </Card>
+</Columns>
 
 ## FAQ
 

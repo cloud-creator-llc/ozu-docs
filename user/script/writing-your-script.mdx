@@ -9,7 +9,7 @@ Ozu reads what you give it. A polished screenplay gets cinematic treatment; a pa
 
 The Script Node takes four input types:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Fountain (.fountain)">
     Plain-text screenplay format. Scene headings, action lines, dialogue, and parentheticals are all recognized. If you've used Highland, Slugline, or Beat, export as Fountain.
   </Card>
@@ -22,7 +22,7 @@ The Script Node takes four input types:
   <Card title="Markdown (.md)">
     Same as plain text, with your headings respected as potential scene breaks.
   </Card>
-</Cards>
+</Columns>
 
 You can paste text directly into the Script Node's input area, or drag a file onto it.
 
@@ -124,28 +124,20 @@ You can also skip:
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Ozu Consult"
-    href="/user/script/ozu-consult/"
-    description="The optional clarifier that tightens your script before analysis."
-  />
-  <LinkCard
-    title="Analysis Results"
-    href="/user/script/analysis-results/"
-    description="What the Script Node produces once it finishes reading."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The hierarchy Ozu extracts from your script."
-  />
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="The full first-project walkthrough, from script to export."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Ozu Consult" href="/user/script/ozu-consult">
+    The optional clarifier that tightens your script before analysis.
+  </Card>
+  <Card title="Analysis Results" href="/user/script/analysis-results">
+    What the Script Node produces once it finishes reading.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The hierarchy Ozu extracts from your script.
+  </Card>
+  <Card title="Getting Started" href="/user/getting-started">
+    The full first-project walkthrough, from script to export.
+  </Card>
+</Columns>
 
 ## FAQ
 

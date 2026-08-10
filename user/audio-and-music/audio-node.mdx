@@ -15,14 +15,14 @@ This mirrors how dialogue works in real production: every line gets its own perf
 
 Two ways to get dialogue into the Audio Node:
 
-<Cards>
+<Columns cols={2}>
   <Card title="From the script">
     If your Script Node has analyzed a screenplay, dialogue lines are already extracted as assets. The Audio Node picks them up automatically — each line appears as a row, tagged with the beat it belongs to.
   </Card>
   <Card title="Typed directly">
     For narration, voiceover, or lines you didn't include in the script, type them in. Each line you add becomes a row you can generate takes for.
   </Card>
-</Cards>
+</Columns>
 
 ## Picking a voice
 
@@ -101,28 +101,20 @@ Two layers of voice setting:
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Song Node"
-    href="/user/audio-and-music/song-node/"
-    description="The other audio node — music and score, not dialogue."
-  />
-  <LinkCard
-    title="Tracks"
-    href="/user/timeline/tracks/"
-    description="Where approved takes land — the Timeline's Dialogue track."
-  />
-  <LinkCard
-    title="Captions and Markers"
-    href="/user/timeline/captions-and-markers/"
-    description="Generate captions automatically from approved dialogue takes."
-  />
-  <LinkCard
-    title="Script and Analysis"
-    href="/user/script/writing-your-script/"
-    description="Where dialogue originates — the Script Node's analysis of your screenplay."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Song Node" href="/user/audio-and-music/song-node">
+    The other audio node — music and score, not dialogue.
+  </Card>
+  <Card title="Tracks" href="/user/timeline/tracks">
+    Where approved takes land — the Timeline's Dialogue track.
+  </Card>
+  <Card title="Captions and Markers" href="/user/timeline/captions-and-markers">
+    Generate captions automatically from approved dialogue takes.
+  </Card>
+  <Card title="Script and Analysis" href="/user/script/writing-your-script">
+    Where dialogue originates — the Script Node's analysis of your screenplay.
+  </Card>
+</Columns>
 
 ## FAQ
 

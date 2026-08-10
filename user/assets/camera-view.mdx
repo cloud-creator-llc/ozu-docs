@@ -47,7 +47,7 @@ Manually placed Camera Views are useful when auto-generation keeps picking a fra
 
 Reframing is one of three ways to change a storyboard frame. They do different things:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Reframe">
     Crop marquee or Camera View. Changes the **composition** of a single beat. Same actors, same set, new framing.
   </Card>
@@ -57,7 +57,7 @@ Reframing is one of three ways to change a storyboard frame. They do different t
   <Card title="Reshot">
     Regenerate an **asset** (Actor, Prop, or Set). Every frame that used that asset rebuilds on the next storyboard run.
   </Card>
-</Cards>
+</Columns>
 
 <Aside type="caution" title="Credits are consumed on each reframe">
 Every reframe runs a new image generation, so it costs credits the same way a fresh frame does. Iterate with intent — don't slide the crop marquee around randomly.
@@ -65,28 +65,20 @@ Every reframe runs a new image generation, so it costs credits the same way a fr
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Reframing Beats"
-    href="/user/storyboard/reframing-beats/"
-    description="The crop marquee workflow in the Storyboard Node, step by step."
-  />
-  <LinkCard
-    title="Generating Frames"
-    href="/user/storyboard/generating-frames/"
-    description="How the Storyboard Node turns beats into frames in the first place."
-  />
-  <LinkCard
-    title="Regenerating Frames"
-    href="/user/storyboard/regenerating-frames/"
-    description="Single-frame retry and batch regeneration when a frame needs another pass."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The hierarchy every Camera View plugs into."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
+    The crop marquee workflow in the Storyboard Node, step by step.
+  </Card>
+  <Card title="Generating Frames" href="/user/storyboard/generating-frames">
+    How the Storyboard Node turns beats into frames in the first place.
+  </Card>
+  <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
+    Single-frame retry and batch regeneration when a frame needs another pass.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The hierarchy every Camera View plugs into.
+  </Card>
+</Columns>
 
 ## FAQ
 

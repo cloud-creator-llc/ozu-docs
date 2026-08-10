@@ -9,14 +9,14 @@ Regeneration is also the operation most often confused with [reshot](/user/asset
 
 ## Single-frame vs. batch
 
-<Cards>
+<Columns cols={2}>
   <Card title="Single-frame regenerate">
     Re-roll one frame with the same beat description, shot metadata, and assets. Use when one specific frame is weak but the rest of the scene is fine.
   </Card>
   <Card title="Batch regenerate (whole scene)">
     Re-roll every frame in a scene at once. Use after changing shot cinematography for the scene, swapping a Set, or when the whole scene didn't come together.
   </Card>
-</Cards>
+</Columns>
 
 Batch regeneration is faster than regenerating each frame individually, but it charges credits for every frame it runs. Prefer single-frame regeneration when only a handful of beats need another pass.
 
@@ -54,14 +54,14 @@ Running a batch regenerate on a ten-beat scene runs ten generations. Credits are
 
 This is the most important distinction in the storyboard:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Regenerate a frame">
     Re-rolls the **frame** with the same inputs. The Actor, Prop, and Set stay exactly as they were. Use when the problem is the specific rendering of this beat.
   </Card>
   <Card title="Reshot an asset">
     Re-generates the **Actor, Prop, or Set** itself. Every frame that used that asset rebuilds on the next storyboard run. Use when the problem is the asset, not the frame.
   </Card>
-</Cards>
+</Columns>
 
 If you keep regenerating the same beat because the actor's face looks wrong, you're treating a symptom. The cause is the Actor. Reshot the Actor, then regenerate the beat. The frame will inherit the fixed Actor and render correctly in one pass.
 
@@ -80,28 +80,20 @@ Every generation consumes credits. A few habits keep that honest:
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Generating Frames"
-    href="/user/storyboard/generating-frames/"
-    description="How the Storyboard Node produces frames from beats and assets."
-  />
-  <LinkCard
-    title="Reframing Beats"
-    href="/user/storyboard/reframing-beats/"
-    description="The crop marquee tool for changing a frame's composition."
-  />
-  <LinkCard
-    title="Actors and Wardrobe"
-    href="/user/assets/actors-and-wardrobe/"
-    description="Reshooting an actor when the character itself is the problem."
-  />
-  <LinkCard
-    title="Director Review Board"
-    href="/user/assets/director-review-board/"
-    description="The approval gate that catches weak assets before they propagate."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Generating Frames" href="/user/storyboard/generating-frames">
+    How the Storyboard Node produces frames from beats and assets.
+  </Card>
+  <Card title="Reframing Beats" href="/user/storyboard/reframing-beats">
+    The crop marquee tool for changing a frame's composition.
+  </Card>
+  <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
+    Reshooting an actor when the character itself is the problem.
+  </Card>
+  <Card title="Director Review Board" href="/user/assets/director-review-board">
+    The approval gate that catches weak assets before they propagate.
+  </Card>
+</Columns>
 
 ## FAQ
 

@@ -11,14 +11,14 @@ Every frame in your storyboard references your approved Actors, Props, and Sets.
 
 The DRB is where you catch those problems before they propagate.
 
-<Cards>
+<Columns cols={2}>
   <Card title="Without a DRB">
     A shaky Hero Look gets approved silently. The Storyboard Node renders 40 frames. You realize the Actor is wrong. You reshot. 40 frames rebuild.
   </Card>
   <Card title="With the DRB">
     The Hero Look sits at the review stage. You reject it, reshot the Actor Node, approve the new version. Then the Storyboard Node runs — once, cleanly, on locked assets.
   </Card>
-</Cards>
+</Columns>
 
 ## What the DRB shows
 
@@ -75,28 +75,20 @@ Only the assets wired to a scene count toward that scene's storyboard readiness.
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Actors and Wardrobe"
-    href="/user/assets/actors-and-wardrobe/"
-    description="Building Hero Looks and variants that will pass the DRB."
-  />
-  <LinkCard
-    title="Props"
-    href="/user/assets/props/"
-    description="Single-image object assets and how they flow through the DRB."
-  />
-  <LinkCard
-    title="Sets"
-    href="/user/assets/sets/"
-    description="Environment assets and how location consistency is enforced."
-  />
-  <LinkCard
-    title="Generating Frames"
-    href="/user/storyboard/generating-frames/"
-    description="What happens after the DRB greenlights your assets."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
+    Building Hero Looks and variants that will pass the DRB.
+  </Card>
+  <Card title="Props" href="/user/assets/props">
+    Single-image object assets and how they flow through the DRB.
+  </Card>
+  <Card title="Sets" href="/user/assets/sets">
+    Environment assets and how location consistency is enforced.
+  </Card>
+  <Card title="Generating Frames" href="/user/storyboard/generating-frames">
+    What happens after the DRB greenlights your assets.
+  </Card>
+</Columns>
 
 ## FAQ
 

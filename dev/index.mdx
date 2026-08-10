@@ -11,7 +11,7 @@ The Dev section will document everything you need to integrate Ozu into a larger
 
 ## What this section will cover
 
-<Cards>
+<Columns cols={2}>
   <Card title="Public REST API">
     Programmatic access to projects, assets, storyboards, and exports. Create projects, trigger generations, and pull results from your own systems.
   </Card>
@@ -24,7 +24,7 @@ The Dev section will document everything you need to integrate Ozu into a larger
   <Card title="Export schemas">
     Exact formats for every export type — PDF Storyboard layout, ZIP frame naming conventions, MP4 metadata. Useful when building tools that consume Ozu output.
   </Card>
-</Cards>
+</Columns>
 
 ## Timeline
 
@@ -42,20 +42,14 @@ The [user documentation](/user/getting-started/) covers the full product end-to-
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="The user-facing walkthrough — what the API will eventually expose."
-  />
-  <LinkCard
-    title="Pipeline and Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="The conceptual model the API will reflect."
-  />
-  <LinkCard
-    title="Export Formats"
-    href="/user/export/export-formats/"
-    description="The output formats whose schemas will be documented here."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Getting Started" href="/user/getting-started">
+    The user-facing walkthrough — what the API will eventually expose.
+  </Card>
+  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
+    The conceptual model the API will reflect.
+  </Card>
+  <Card title="Export Formats" href="/user/export/export-formats">
+    The output formats whose schemas will be documented here.
+  </Card>
+</Columns>

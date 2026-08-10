@@ -24,7 +24,7 @@ The Timeline Node lives on the Flow canvas, downstream of the Storyboard Node.
 
 ## What the editor looks like
 
-<Cards>
+<Columns cols={2}>
   <Card title="Preview Monitor">
     A 16:9 canvas showing whichever frame is under the playhead. Transport bar below it for play, pause, skip, and volume. Timecode readout in `MM:SS.f`.
   </Card>
@@ -34,7 +34,7 @@ The Timeline Node lives on the Flow canvas, downstream of the Storyboard Node.
   <Card title="Track Stack">
     The editable workspace. Multiple tracks stacked vertically with a shared timecode ruler and a playhead line running through them.
   </Card>
-</Cards>
+</Columns>
 
 ## The track stack
 
@@ -75,28 +75,20 @@ You can export and finish elsewhere — most creators do. The Timeline exists so
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Tracks"
-    href="/user/timeline/tracks/"
-    description="The five track types and how clips move between them."
-  />
-  <LinkCard
-    title="Playback Controls"
-    href="/user/timeline/playback-controls/"
-    description="JKL shuttle, snap grid, in/out points, and speed control."
-  />
-  <LinkCard
-    title="Color and Effects"
-    href="/user/timeline/color-and-effects/"
-    description="Grades, transitions, keyframes, and Ken Burns presets."
-  />
-  <LinkCard
-    title="Export Formats"
-    href="/user/export/export-formats/"
-    description="PDF Storyboard, ZIP Frames, and MP4 Animatic — what each format is for."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Tracks" href="/user/timeline/tracks">
+    The five track types and how clips move between them.
+  </Card>
+  <Card title="Playback Controls" href="/user/timeline/playback-controls">
+    JKL shuttle, snap grid, in/out points, and speed control.
+  </Card>
+  <Card title="Color and Effects" href="/user/timeline/color-and-effects">
+    Grades, transitions, keyframes, and Ken Burns presets.
+  </Card>
+  <Card title="Export Formats" href="/user/export/export-formats">
+    PDF Storyboard, ZIP Frames, and MP4 Animatic — what each format is for.
+  </Card>
+</Columns>
 
 ## FAQ
 

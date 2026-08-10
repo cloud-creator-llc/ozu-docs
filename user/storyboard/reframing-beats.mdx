@@ -9,7 +9,7 @@ Sometimes a generated frame is almost right. The actor, the set, and the action 
 
 ## When to reframe
 
-<Cards>
+<Columns cols={2}>
   <Card title="The frame is close but not tight enough">
     The subject reads, but the composition feels loose. Crop in.
   </Card>
@@ -22,7 +22,7 @@ Sometimes a generated frame is almost right. The actor, the set, and the action 
   <Card title="You want variations of the same beat">
     Reframe the same beat two or three times to get coverage — wide, medium, tight — all of the same instant.
   </Card>
-</Cards>
+</Columns>
 
 Reframing is for composition. If the **content** of the frame is wrong — the actor looks off, the set is wrong — reach for a [reshot](/user/assets/actors-and-wardrobe/) of the underlying asset, not a reframe.
 
@@ -49,14 +49,14 @@ Ozu doesn't literally cut pixels from the old image. It uses your rectangle to t
 
 The Storyboard is the right place to iterate on framing. Once a frame lands on the Timeline and you've set its duration, transitions, and surrounding beats, reframing becomes more disruptive.
 
-<Cards>
+<Columns cols={2}>
   <Card title="Iterate in the Storyboard">
     Reframe until the grid reads as a coherent shot list. Fast to iterate, cheap in credits relative to re-editing the Timeline.
   </Card>
   <Card title="Commit on the Timeline">
     Once you've arranged and timed the animatic, touch framing only when necessary. Timeline edits get pricier the more work has been stacked on a beat.
   </Card>
-</Cards>
+</Columns>
 
 ## Tips for clean reframes
 
@@ -71,28 +71,20 @@ Every reframe runs a fresh image generation, so it costs credits the same as a n
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Camera View"
-    href="/user/assets/camera-view/"
-    description="The node that handles framing and re-framing under the hood."
-  />
-  <LinkCard
-    title="Regenerating Frames"
-    href="/user/storyboard/regenerating-frames/"
-    description="Single-frame retry and batch regeneration when a frame needs another pass."
-  />
-  <LinkCard
-    title="Generating Frames"
-    href="/user/storyboard/generating-frames/"
-    description="How the Storyboard Node produces frames in the first place."
-  />
-  <LinkCard
-    title="Actors and Wardrobe"
-    href="/user/assets/actors-and-wardrobe/"
-    description="When the problem is the character, not the framing, reshoot the actor."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Camera View" href="/user/assets/camera-view">
+    The node that handles framing and re-framing under the hood.
+  </Card>
+  <Card title="Regenerating Frames" href="/user/storyboard/regenerating-frames">
+    Single-frame retry and batch regeneration when a frame needs another pass.
+  </Card>
+  <Card title="Generating Frames" href="/user/storyboard/generating-frames">
+    How the Storyboard Node produces frames in the first place.
+  </Card>
+  <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
+    When the problem is the character, not the framing, reshoot the actor.
+  </Card>
+</Columns>
 
 ## FAQ
 

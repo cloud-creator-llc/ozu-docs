@@ -19,7 +19,7 @@ You can see the credit cost on every generation button before you commit. No gen
 
 Credits move through three states. This matters because it means **you never pay for generations that fail**.
 
-<Cards>
+<Columns cols={2}>
   <Card title="Held">
     When a generation starts, Ozu reserves the credits for that job. Your balance drops, but the credits are parked — not yet spent.
   </Card>
@@ -29,7 +29,7 @@ Credits move through three states. This matters because it means **you never pay
   <Card title="Released">
     On failure, the hold is released back to your balance. You're not charged. This includes timeouts, provider errors, and content-safety blocks.
   </Card>
-</Cards>
+</Columns>
 
 ### What this looks like in practice
 
@@ -75,28 +75,20 @@ Existing frames, assets, and projects are never deleted because you ran out of c
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="Beat count is the biggest driver of per-scene credit cost."
-  />
-  <LinkCard
-    title="Pipeline and Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="Where credits get spent at each pipeline stage."
-  />
-  <LinkCard
-    title="Frames and Animatics"
-    href="/user/concepts/frames-and-animatics/"
-    description="Every rendered frame is one beat's worth of credits."
-  />
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="Your first project — the 200 free credits, and how to use them well."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    Beat count is the biggest driver of per-scene credit cost.
+  </Card>
+  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
+    Where credits get spent at each pipeline stage.
+  </Card>
+  <Card title="Frames and Animatics" href="/user/concepts/frames-and-animatics">
+    Every rendered frame is one beat's worth of credits.
+  </Card>
+  <Card title="Getting Started" href="/user/getting-started">
+    Your first project — the 200 free credits, and how to use them well.
+  </Card>
+</Columns>
 
 ## FAQ
 

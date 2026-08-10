@@ -9,7 +9,7 @@ Ozu turns a script into a playable animatic by running it through a sequence of 
 
 The pipeline is **Script → Assets → Storyboard → Timeline → Export**. Each stage is one or more Nodes on the Flow canvas.
 
-<Cards>
+<Columns cols={2}>
   <Card title="1. Script">
     The Script Node reads your screenplay, optionally runs the Ozu consult, and extracts Scenes, Shots, Beats, and every Actor / Prop / Set the story needs.
   </Card>
@@ -25,7 +25,7 @@ The pipeline is **Script → Assets → Storyboard → Timeline → Export**. Ea
   <Card title="5. Export">
     The Export Node packages the final deliverable — a PDF Storyboard, a ZIP of frame images, or an MP4 Animatic. All standard file formats, editable in the tools you already use.
   </Card>
-</Cards>
+</Columns>
 
 ## How data flows
 
@@ -93,28 +93,20 @@ The pipeline is a living structure. You shape it as you go.
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Philosophy"
-    href="/about/philosophy/"
-    description="The creative thesis behind the pipeline."
-  />
-  <LinkCard
-    title="Pipeline and Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="A user-focused mental model for the Flow canvas."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The structural hierarchy that runs through every stage."
-  />
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="Walk through the whole pipeline with your own first project."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Philosophy" href="/about/philosophy">
+    The creative thesis behind the pipeline.
+  </Card>
+  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
+    A user-focused mental model for the Flow canvas.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The structural hierarchy that runs through every stage.
+  </Card>
+  <Card title="Getting Started" href="/user/getting-started">
+    Walk through the whole pipeline with your own first project.
+  </Card>
+</Columns>
 
 ## FAQ
 

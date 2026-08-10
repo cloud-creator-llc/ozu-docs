@@ -9,7 +9,7 @@ This page maps the states, explains the difference between a **failed** generati
 
 ## The pipeline states
 
-<Cards>
+<Columns cols={2}>
   <Card title="Idle">
     The node has work to do but hasn't started. Usually waiting on an upstream dependency or on you to trigger it.
   </Card>
@@ -22,7 +22,7 @@ This page maps the states, explains the difference between a **failed** generati
   <Card title="Complete">
     The node finished successfully. Credits are settled. Output is ready.
   </Card>
-</Cards>
+</Columns>
 
 And two states that mean something stopped:
 
@@ -108,28 +108,20 @@ To reach support, use the contact channel listed in the Ozu app menu or on the m
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Safety Blocks"
-    href="/user/troubleshooting/safety-blocks/"
-    description="Content-filter blocks and how to rephrase around them."
-  />
-  <LinkCard
-    title="Credits and Quotas"
-    href="/user/troubleshooting/credits-and-quotas/"
-    description="How credits are held, settled, and released."
-  />
-  <LinkCard
-    title="Director Review Board"
-    href="/user/assets/director-review-board/"
-    description="The approval gate that blocks downstream generation until assets are signed off."
-  />
-  <LinkCard
-    title="Pipeline and Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="How nodes connect and how state propagates through the canvas."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Safety Blocks" href="/user/troubleshooting/safety-blocks">
+    Content-filter blocks and how to rephrase around them.
+  </Card>
+  <Card title="Credits and Quotas" href="/user/troubleshooting/credits-and-quotas">
+    How credits are held, settled, and released.
+  </Card>
+  <Card title="Director Review Board" href="/user/assets/director-review-board">
+    The approval gate that blocks downstream generation until assets are signed off.
+  </Card>
+  <Card title="Pipeline and Nodes" href="/user/concepts/pipeline-and-nodes">
+    How nodes connect and how state propagates through the canvas.
+  </Card>
+</Columns>
 
 ## FAQ
 

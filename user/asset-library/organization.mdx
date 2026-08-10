@@ -11,7 +11,7 @@ If the Flow canvas is where assets are *made*, the Asset Library is where they'r
 
 Assets are organized into seven top-level categories:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Actors">
     Your characters. Each actor has a **hero look** and any **wardrobe variants** you've generated. Expand an actor to see its variants and approval state.
   </Card>
@@ -33,7 +33,7 @@ Assets are organized into seven top-level categories:
   <Card title="Imports">
     Any external images, audio, or files you dragged onto the canvas. Imported assets live alongside generated ones and can be used in the same places.
   </Card>
-</Cards>
+</Columns>
 
 ## The Storyboard tree
 
@@ -119,28 +119,20 @@ The Asset Library is the fastest way to spot what still needs review. Filter by 
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Actors and Wardrobe"
-    href="/user/assets/actors-and-wardrobe/"
-    description="Hero looks, wardrobe variants, and keeping a character consistent across scenes."
-  />
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The structural hierarchy behind how storyboard frames are organized in the library."
-  />
-  <LinkCard
-    title="Director Review Board"
-    href="/user/assets/director-review-board/"
-    description="The approval gate that sets each asset's status."
-  />
-  <LinkCard
-    title="Export Formats"
-    href="/user/export/export-formats/"
-    description="The formats you get from the assets you organize here."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Actors and Wardrobe" href="/user/assets/actors-and-wardrobe">
+    Hero looks, wardrobe variants, and keeping a character consistent across scenes.
+  </Card>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The structural hierarchy behind how storyboard frames are organized in the library.
+  </Card>
+  <Card title="Director Review Board" href="/user/assets/director-review-board">
+    The approval gate that sets each asset's status.
+  </Card>
+  <Card title="Export Formats" href="/user/export/export-formats">
+    The formats you get from the assets you organize here.
+  </Card>
+</Columns>
 
 ## FAQ
 

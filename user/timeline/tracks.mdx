@@ -7,7 +7,7 @@ The Timeline is a stack of **tracks**. Each track holds a specific kind of conte
 
 ## The five tracks
 
-<Cards>
+<Columns cols={2}>
   <Card title="Primary Video">
     Your storyboard frames, in beat order. This is the spine of the animatic — one clip per hero beat, auto-populated from the connected Storyboard Node.
   </Card>
@@ -23,7 +23,7 @@ The Timeline is a stack of **tracks**. Each track holds a specific kind of conte
   <Card title="Effects">
     Transitions, color grades, and keyframe animations — overlays on the video tracks, not standalone clips.
   </Card>
-</Cards>
+</Columns>
 
 ## Primary Video
 
@@ -88,28 +88,20 @@ The playhead shows what's currently rendering; use the preview monitor to verify
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Timeline Editor Overview"
-    href="/user/timeline/editor-overview/"
-    description="The overall shape of the editor — Preview, Inspector, and track stack."
-  />
-  <LinkCard
-    title="Playback Controls"
-    href="/user/timeline/playback-controls/"
-    description="JKL shuttle, snap grid, and in/out points for auditioning edits."
-  />
-  <LinkCard
-    title="Color and Effects"
-    href="/user/timeline/color-and-effects/"
-    description="Transitions, grades, and keyframe animations on video clips."
-  />
-  <LinkCard
-    title="Captions and Markers"
-    href="/user/timeline/captions-and-markers/"
-    description="Subtitle track and named timecode bookmarks."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Timeline Editor Overview" href="/user/timeline/editor-overview">
+    The overall shape of the editor — Preview, Inspector, and track stack.
+  </Card>
+  <Card title="Playback Controls" href="/user/timeline/playback-controls">
+    JKL shuttle, snap grid, and in/out points for auditioning edits.
+  </Card>
+  <Card title="Color and Effects" href="/user/timeline/color-and-effects">
+    Transitions, grades, and keyframe animations on video clips.
+  </Card>
+  <Card title="Captions and Markers" href="/user/timeline/captions-and-markers">
+    Subtitle track and named timecode bookmarks.
+  </Card>
+</Columns>
 
 ## FAQ
 

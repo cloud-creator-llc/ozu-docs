@@ -63,7 +63,7 @@ The creative loop moves through five stages: **Script → Assets → Storyboard 
 
 Ozu produces three distinct things:
 
-<Cards>
+<Columns cols={2}>
   <Card title="Frames">
     A single rendered image for each beat in your script. These are your storyboard panels.
   </Card>
@@ -73,34 +73,26 @@ Ozu produces three distinct things:
   <Card title="Assets">
     The actors, props, and sets you generated along the way — reusable across every scene in the project.
   </Card>
-</Cards>
+</Columns>
 
 ## Core concepts worth knowing
 
 You don't need to master these before you start, but they'll make everything else click.
 
-<Cards>
-  <LinkCard
-    title="Scene, Shot, Beat"
-    href="/user/concepts/scene-shot-beat/"
-    description="The three levels of hierarchy Ozu uses to organize your story."
-  />
-  <LinkCard
-    title="Frames & Animatics"
-    href="/user/concepts/frames-and-animatics/"
-    description="What Ozu actually produces — and how the two are related."
-  />
-  <LinkCard
-    title="Pipeline & Nodes"
-    href="/user/concepts/pipeline-and-nodes/"
-    description="Why the canvas is made of connected nodes, and how the pipeline flows."
-  />
-  <LinkCard
-    title="Credits"
-    href="/user/concepts/credits/"
-    description="How credits work, what each stage costs, and what happens when generation fails."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Scene, Shot, Beat" href="/user/concepts/scene-shot-beat">
+    The three levels of hierarchy Ozu uses to organize your story.
+  </Card>
+  <Card title="Frames & Animatics" href="/user/concepts/frames-and-animatics">
+    What Ozu actually produces — and how the two are related.
+  </Card>
+  <Card title="Pipeline & Nodes" href="/user/concepts/pipeline-and-nodes">
+    Why the canvas is made of connected nodes, and how the pipeline flows.
+  </Card>
+  <Card title="Credits" href="/user/concepts/credits">
+    How credits work, what each stage costs, and what happens when generation fails.
+  </Card>
+</Columns>
 
 ## Tips for your first project
 
@@ -142,25 +134,17 @@ Drag any image file onto the canvas — Ozu creates an **Imported Asset** that s
 
 ## Where to next
 
-<Cards>
-  <LinkCard
-    title="Write your script"
-    href="/user/script/writing-your-script/"
-    description="Script formats Ozu accepts, and tips for making analysis more accurate."
-  />
-  <LinkCard
-    title="Design your actors"
-    href="/user/assets/actors-and-wardrobe/"
-    description="Hero look, wardrobe variants, and how to keep a character consistent across scenes."
-  />
-  <LinkCard
-    title="Generate frames"
-    href="/user/storyboard/generating-frames/"
-    description="How the Storyboard node turns beats into visuals, and how to reframe or regenerate."
-  />
-  <LinkCard
-    title="Edit the timeline"
-    href="/user/timeline/editor-overview/"
-    description="Tracks, playback controls, color grading, transitions, and keyframes."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Write your script" href="/user/script/writing-your-script">
+    Script formats Ozu accepts, and tips for making analysis more accurate.
+  </Card>
+  <Card title="Design your actors" href="/user/assets/actors-and-wardrobe">
+    Hero look, wardrobe variants, and how to keep a character consistent across scenes.
+  </Card>
+  <Card title="Generate frames" href="/user/storyboard/generating-frames">
+    How the Storyboard node turns beats into visuals, and how to reframe or regenerate.
+  </Card>
+  <Card title="Edit the timeline" href="/user/timeline/editor-overview">
+    Tracks, playback controls, color grading, transitions, and keyframes.
+  </Card>
+</Columns>

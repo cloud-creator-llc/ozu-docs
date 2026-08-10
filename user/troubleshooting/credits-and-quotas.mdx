@@ -25,7 +25,7 @@ You can dismiss the modal and come back later — nothing is forced. Work alread
 
 Paid tiers refill a credit allowance each month and unlock higher-tier features. Upgrade from the user menu in the top right of the app.
 
-<Cards>
+<Columns cols={2}>
   <Card title="Studio">
     Starter paid tier. Monthly credit allowance plus access to more generation options than the free tier.
   </Card>
@@ -35,7 +35,7 @@ Paid tiers refill a credit allowance each month and unlock higher-tier features.
   <Card title="Studio+">
     The top tier. The largest monthly allowance and access to every advanced feature Ozu offers.
   </Card>
-</Cards>
+</Columns>
 
 Specific credit counts and feature gating are shown inside the app on the upgrade screen. Tiers can be upgraded or downgraded at any time — changes take effect at your next billing cycle.
 
@@ -80,28 +80,20 @@ Held credits return to available automatically when a generation finishes — us
 
 ## Related
 
-<Cards>
-  <LinkCard
-    title="Generation Failed"
-    href="/user/troubleshooting/generation-failed/"
-    description="How held credits are released on failures and errors."
-  />
-  <LinkCard
-    title="Safety Blocks"
-    href="/user/troubleshooting/safety-blocks/"
-    description="Content-filter blocks don't cost credits."
-  />
-  <LinkCard
-    title="Credits"
-    href="/user/concepts/credits/"
-    description="The credit concept in more depth — how it fits into the pipeline."
-  />
-  <LinkCard
-    title="Getting Started"
-    href="/user/getting-started/"
-    description="What a first project typically consumes, end to end."
-  />
-</Cards>
+<Columns cols={2}>
+  <Card title="Generation Failed" href="/user/troubleshooting/generation-failed">
+    How held credits are released on failures and errors.
+  </Card>
+  <Card title="Safety Blocks" href="/user/troubleshooting/safety-blocks">
+    Content-filter blocks don't cost credits.
+  </Card>
+  <Card title="Credits" href="/user/concepts/credits">
+    The credit concept in more depth — how it fits into the pipeline.
+  </Card>
+  <Card title="Getting Started" href="/user/getting-started">
+    What a first project typically consumes, end to end.
+  </Card>
+</Columns>
 
 ## FAQ
 
