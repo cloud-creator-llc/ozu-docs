@@ -11,13 +11,13 @@ This page maps the states, explains **failed** vs **error**, and covers how to g
 
 <Columns cols={2}>
   <Card title="Idle">
-    Work exists but hasn’t started — waiting on an upstream room or on you to trigger it.
+    Work exists but hasn’t started, waiting on an upstream room or on you to trigger it.
   </Card>
   <Card title="Pending">
     Queued. Credits are being held. Waiting its turn.
   </Card>
   <Card title="Running">
-    Generation in progress — seconds to minutes depending on the job.
+    Generation in progress: seconds to minutes depending on the job.
   </Card>
   <Card title="Complete">
     Finished successfully. Credits settled. Output ready.
@@ -26,8 +26,8 @@ This page maps the states, explains **failed** vs **error**, and covers how to g
 
 And two stop states:
 
-- **Failed** — generation was attempted and didn’t succeed. Often transient.
-- **Error** — generation couldn’t run because something upstream or in the inputs is wrong.
+- **Failed:** generation was attempted and didn’t succeed. Often transient.
+- **Error:** generation couldn’t run because something upstream or in the inputs is wrong.
 
 Same urgency in the UI. Different fixes.
 
@@ -37,63 +37,63 @@ Same urgency in the UI. Different fixes.
 
 A **failed** state means the job started but didn’t return usable output. Common causes:
 
-- **Network hiccup** — request timed out
-- **Model rate limit** — provider throttled the request
-- **Provider issue** — temporary service problem
-- **Safety block** — content flagged (see [Safety Blocks](/user/troubleshooting/safety-blocks/))
+- **Network hiccup:** request timed out
+- **Model rate limit:** provider throttled the request
+- **Provider issue:** temporary service problem
+- **Safety block:** content flagged (see [Safety Blocks](/user/troubleshooting/safety-blocks/))
 
-For failed states, **retry in that room**. Most transient failures clear on a second attempt. Credits from the failed attempt were released — you won’t be double-charged.
+For failed states, **retry in that room**. Most transient failures clear on a second attempt. Credits from the failed attempt were released; you won’t be double-charged.
 
 ### Error
 
 An **error** state means the job couldn’t even start. Something upstream is wrong:
 
-- **Missing dependency** — an input look isn’t present or hasn’t been approved
-- **Invalid input** — a required field is blank or malformed
-- **Looks not approved at Director Review Board** — Storyboard can’t run until required assets pass DRB
-- **Blocked by an earlier room** — Storyboard needs approved looks; Editing Room needs frames before a full animatic export makes sense
+- **Missing dependency:** an input look isn’t present or hasn’t been approved
+- **Invalid input:** a required field is blank or malformed
+- **Looks not approved at Director Review Board:** Storyboard can’t run until required assets pass DRB
+- **Blocked by an earlier room:** Storyboard needs approved looks; Editing Room needs frames before a full animatic export makes sense
 
 For errors, **fix the underlying problem** before retrying. The UI usually names what’s missing.
 
 <Tip>
 **Walk the rooms backward**
 
-If Storyboard or Editing Room errors, the cause is almost always an earlier room — unapproved looks at DRB, incomplete breakdown, or a failed frame still sitting in Storyboard. Fix the source room, then retry.
+If Storyboard or Editing Room errors, the cause is almost always an earlier room: unapproved looks at DRB, incomplete breakdown, or a failed frame still sitting in Storyboard. Fix the source room, then retry.
 </Tip>
 
 ## What happens to your credits
 
 Credits move through three stages:
 
-1. **Held** when a generation starts — reserved, not spent
+1. **Held** when a generation starts (reserved, not spent)
 2. **Settled** (debited) on a successful complete
 3. **Released** (returned) on failure, error, or safety block
 
 You are never charged for a generation that didn’t produce usable output. Balance updates shortly after a release.
 
 <Note>
-If you retried three times and none succeeded, you weren’t charged three times — each failed attempt released its hold before the next started.
+If you retried three times and none succeeded, you weren’t charged three times; each failed attempt released its hold before the next started.
 </Note>
 
 ## How to retry
 
 The exact control depends on the room, but the pattern is consistent:
 
-- **Single-frame retry** — regenerate one frame in Storyboard.
-- **Look reshot** — regenerate an actor, prop, or set, then re-approve at DRB. Downstream frames rebuild on the next Storyboard run.
-- **Room retry** — re-run the failed job from its status control.
+- **Single-frame retry:** regenerate one frame in Storyboard.
+- **Look reshot:** regenerate an actor, prop, or set, then re-approve at DRB. Downstream frames rebuild on the next Storyboard run.
+- **Room retry:** re-run the failed job from its status control.
 
-If a job keeps failing, treat it as a signal. Two failures can be transient. Five in a row means the prompt, input, or provider is systematically wrong — adjust before retrying again.
+If a job keeps failing, treat it as a signal. Two failures can be transient. Five in a row means the prompt, input, or provider is systematically wrong. Adjust before retrying again.
 
 ## Common scenarios
 
 **A single frame keeps failing.** Try different wording. If it still fails, check for a safety block. See [Safety Blocks](/user/troubleshooting/safety-blocks/).
 
-**A whole scene errored out.** Walk back through the rooms. Something upstream — usually an unapproved look — is blocking. Approve at DRB, then retry Storyboard.
+**A whole scene errored out.** Walk back through the rooms. Something upstream (usually an unapproved look) is blocking. Approve at DRB, then retry Storyboard.
 
 **Editing Room / export won’t finish the animatic.** Every referenced frame needs a successful take. Find failed frames in Storyboard, retry them, then export again.
 
-**A reshot succeeded but old boards still look wrong.** Downstream rebuild is explicit — Storyboard will regenerate affected frames. Give it a minute, then check.
+**A reshot succeeded but old boards still look wrong.** Downstream rebuild is explicit: Storyboard will regenerate affected frames. Give it a minute, then check.
 
 **Every generation is failing across the project.** Likely a provider-side issue. Wait fifteen minutes and try again. If it persists, contact support.
 
@@ -131,7 +131,7 @@ Email [support@ozu.studio](mailto:support@ozu.studio). Include your project name
 No. Credits are held at the start and released if the job doesn’t complete successfully.
 
 **What’s the difference between failed and error?**
-Failed = ran and didn’t succeed — usually retry. Error = couldn’t start — fix the upstream problem first.
+Failed = ran and didn’t succeed; usually retry. Error = couldn’t start; fix the upstream problem first.
 
 **How many times should I retry?**
 Two or three is reasonable for a transient failure. Five in a row means adjust the prompt, check for a safety block, or contact support.
@@ -140,7 +140,7 @@ Two or three is reasonable for a transient failure. Five in a row means adjust t
 When cancel is available, the job returns to idle and held credits release. Jobs near the end of a long run may finish before cancel registers.
 
 **If my iPad sleeps or I leave the app, does generation survive?**
-Pipeline work continues server-side. When you return, reconnect — you shouldn’t need to reload the whole project for in-flight jobs to heal. Check the room that was running for updated status.
+Pipeline work continues server-side. When you return, reconnect; you shouldn’t need to reload the whole project for in-flight jobs to heal. Check the room that was running for updated status.
 
 **I see “credits held” but nothing looks busy. Is that a bug?**
 Holds are brief while a job moves from pending to running. If a hold sits on an idle job for more than a minute, contact support with the project and room.

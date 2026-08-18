@@ -21,7 +21,8 @@
 /* Body text sits at the app's "dim" white; headings are full white. */
 .dark body, .dark #content-area, .dark .prose { color: var(--oz-text-dim); }
 .dark .prose h1, .dark .prose h2, .dark .prose h3, .dark h1, .dark h2 { color: var(--oz-text); letter-spacing: -0.01em; }
-.dark .prose h2 { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--oz-hairline); }
+.dark .prose h2:not(.not-prose) { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--oz-hairline); }
+.dark .card h2.not-prose { margin-top: 0.9rem !important; padding-top: 0 !important; border-top: 0 !important; }
 .dark .prose strong { color: var(--oz-text); font-weight: 500; }
 .dark .prose a { color: var(--oz-text); text-decoration: underline; text-decoration-color: var(--oz-proceed); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .dark .prose a:hover { color: var(--oz-proceed); }
@@ -82,3 +83,7 @@ code, kbd, pre, .font-mono { font-family: var(--oz-mono) !important; }
 /* The current sidebar item: one quiet surface, one yellow tick, no ring. */
 .dark #sidebar a[class*="border-l"][class*="bg-"] , .dark #sidebar-content a[class*="bg-"] { background: var(--oz-surface) !important; border-left-color: var(--oz-proceed) !important; }
 .dark #sidebar a:focus-visible { outline: none; }
+
+/* Card tiles: our own SVG marks (app palette + mono), a touch larger than the theme's icon slot. */
+.card img.size-6, .card [class*="size-6"] > img { width: 34px !important; height: 34px !important; }
+.card div.size-6 { width: 34px; height: 34px; }
