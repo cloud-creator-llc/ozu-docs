@@ -64,15 +64,6 @@
         ]
       },
       {
-        "group": "Prompt techniques",
-        "pages": [
-          "user/prompt-techniques/image-prompts",
-          "user/prompt-techniques/video-prompts",
-          "user/prompt-techniques/voice-prompts",
-          "user/prompt-techniques/music-prompts"
-        ]
-      },
-      {
         "group": "Troubleshooting",
         "pages": [
           "user/troubleshooting/faq",
@@ -205,6 +196,22 @@
     {
       "source": "/user/export/export-formats",
       "destination": "/guide/export"
+    },
+    {
+      "source": "/user/prompt-techniques/image-prompts",
+      "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/user/prompt-techniques/video-prompts",
+      "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/user/prompt-techniques/voice-prompts",
+      "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/user/prompt-techniques/music-prompts",
+      "destination": "/guide/everywhere-in-ozu"
     }
   ],
   "styling": {
