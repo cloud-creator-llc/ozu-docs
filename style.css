@@ -1,0 +1,73 @@
+/* Ozu docs — the app's look, translated to the web.
+   Palette from the app's design system: ground #0E1014, surface #16181C,
+   hairline white 8%, text white / 65% / 40%, proceed yellow #FFC745.
+   Type: Space Grotesk (the app's sans) + IBM Plex Mono (the app's mono). */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --oz-ground: #0E1014;
+  --oz-surface: #16181C;
+  --oz-surface-2: #1C1F25;
+  --oz-hairline: rgba(255,255,255,0.08);
+  --oz-hairline-2: rgba(255,255,255,0.14);
+  --oz-text: #FFFFFF;
+  --oz-text-dim: rgba(255,255,255,0.65);
+  --oz-text-faint: rgba(255,255,255,0.40);
+  --oz-proceed: #FFC745;
+  --oz-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --oz-radius: 12px;
+}
+
+/* Body text sits at the app's "dim" white; headings are full white. */
+.dark body, .dark #content-area, .dark .prose { color: var(--oz-text-dim); }
+.dark .prose h1, .dark .prose h2, .dark .prose h3, .dark h1, .dark h2 { color: var(--oz-text); letter-spacing: -0.01em; }
+.dark .prose h2 { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--oz-hairline); }
+.dark .prose strong { color: var(--oz-text); font-weight: 500; }
+.dark .prose a { color: var(--oz-text); text-decoration: underline; text-decoration-color: var(--oz-proceed); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dark .prose a:hover { color: var(--oz-proceed); }
+
+/* Mono for the small labels — the app's eyebrows, captions and chips. */
+code, kbd, pre, .font-mono { font-family: var(--oz-mono) !important; }
+.dark .prose code:not(pre code) { background: var(--oz-surface-2); border: 1px solid var(--oz-hairline); color: var(--oz-text); border-radius: 6px; padding: 0.1em 0.4em; font-size: 0.85em; }
+
+/* Sidebar: a quiet column with hairline rules; group names as mono eyebrows. */
+.dark #sidebar, .dark #sidebar-content { background: var(--oz-ground); border-right: 1px solid var(--oz-hairline); }
+.dark #sidebar h5, .dark #sidebar-content h5, .dark #sidebar .sidebar-group-header, .dark [class*="sidebar-group"] > div:first-child > h5 {
+  font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oz-text-faint); font-weight: 500;
+}
+.dark #sidebar a, .dark #sidebar-content a { color: var(--oz-text-dim); border-radius: 8px; }
+.dark #sidebar a:hover, .dark #sidebar-content a:hover { color: var(--oz-text); background: var(--oz-surface); }
+.dark #sidebar a[aria-current="page"], .dark #sidebar-content a[aria-current="page"], .dark #sidebar .active, .dark #sidebar-content .active {
+  color: var(--oz-text); background: var(--oz-surface); box-shadow: inset 2px 0 0 var(--oz-proceed);
+}
+
+/* Top bar and search: glass on the ground. */
+.dark #navbar, .dark #navbar-transition, .dark header { background: rgba(14,16,20,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--oz-hairline); }
+.dark #search-bar-entry, .dark [id^="search-bar"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: 999px; color: var(--oz-text-faint); }
+
+/* Cards, callouts, frames: surface fill, hairline stroke, the app's radius. */
+.dark .card, .dark a.card, .dark [class*="Card"], .dark .prose > div[class*="rounded"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
+.dark .card:hover, .dark a.card:hover { border-color: var(--oz-hairline-2); background: var(--oz-surface-2); }
+.dark .callout, .dark [class*="callout"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
+.dark .frame, .dark [class*="frame"] > div, .dark figure { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
+.dark figure img, .dark .frame img { border-radius: 8px; }
+.dark figcaption, .dark [class*="frame"] p, .dark .prose figcaption {
+  font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--oz-text-faint); text-align: left; padding: 0.4rem 0.2rem 0;
+}
+
+/* Right-hand "On this page": eyebrow in mono, current item marked like a tab. */
+.dark #table-of-contents h5, .dark [id*="table-of-contents"] h5 { font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oz-text-faint); }
+.dark #table-of-contents a, .dark [id*="table-of-contents"] a { color: var(--oz-text-faint); }
+.dark #table-of-contents a.active, .dark #table-of-contents a[aria-current], .dark [id*="table-of-contents"] .active { color: var(--oz-text); border-left-color: var(--oz-proceed); }
+
+/* The page eyebrow ("The rooms") in mono, and the description in dim. */
+.dark #content-area .eyebrow, .dark [class*="eyebrow"] { font-family: var(--oz-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oz-proceed); }
+.dark #content-area h1 + p, .dark .prose > p:first-of-type { color: var(--oz-text-dim); }
+
+/* Buttons that go forward wear the proceed yellow, black type — like the app's arrow. */
+.dark #navbar a[class*="button"], .dark .navbar-primary, .dark #topbar-cta-button { background: var(--oz-proceed) !important; color: #0E1014 !important; border-radius: 999px; font-weight: 500; }
+
+/* Tables: hairlines only. */
+.dark .prose table { border-collapse: collapse; }
+.dark .prose th { font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oz-text-faint); border-bottom: 1px solid var(--oz-hairline-2); }
+.dark .prose td { border-bottom: 1px solid var(--oz-hairline); color: var(--oz-text-dim); }

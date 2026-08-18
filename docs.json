@@ -3,9 +3,9 @@
   "theme": "maple",
   "name": "Ozu",
   "colors": {
-    "primary": "#ec3013",
-    "light": "#ff5a3d",
-    "dark": "#c42810"
+    "primary": "#FFC745",
+    "light": "#FFD470",
+    "dark": "#E0A83A"
   },
   "favicon": "/favicon.png",
   "appearance": {
@@ -13,17 +13,18 @@
     "strict": false
   },
   "background": {
-    "decoration": "gradient",
+    "decoration": "none",
     "color": {
-      "light": "#f3f2f2",
-      "dark": "#0e0d0c"
+      "light": "#F3F2F0",
+      "dark": "#0E1014"
     }
   },
   "fonts": {
-    "family": "Archivo",
+    "family": "Space Grotesk",
+    "weight": 400,
     "heading": {
-      "family": "Archivo",
-      "weight": 700
+      "family": "Space Grotesk",
+      "weight": 500
     }
   },
   "navigation": {
@@ -206,5 +207,9 @@
       "source": "/user/export/export-formats",
       "destination": "/guide/export"
     }
-  ]
+  ],
+  "styling": {
+    "codeblocks": "dark",
+    "eyebrows": "section"
+  }
 }
