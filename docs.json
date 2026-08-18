@@ -55,14 +55,6 @@
         ]
       },
       {
-        "group": "Concepts",
-        "pages": [
-          "user/concepts/pipeline-and-nodes",
-          "user/concepts/frames-and-animatics",
-          "user/concepts/credits"
-        ]
-      },
-      {
         "group": "Troubleshooting",
         "pages": [
           "user/troubleshooting/faq",
@@ -75,9 +67,7 @@
         "group": "About",
         "pages": [
           "about/studio",
-          "about/philosophy",
-          "about/how-it-works",
-          "dev/index"
+          "about/philosophy"
         ]
       }
     ]
@@ -215,6 +205,26 @@
     {
       "source": "/user/concepts/scene-shot-beat",
       "destination": "/guide/script-breakdown"
+    },
+    {
+      "source": "/user/concepts/pipeline-and-nodes",
+      "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/user/concepts/frames-and-animatics",
+      "destination": "/guide/storyboard"
+    },
+    {
+      "source": "/user/concepts/credits",
+      "destination": "/guide/credits-and-providers"
+    },
+    {
+      "source": "/about/how-it-works",
+      "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/dev/index",
+      "destination": "/"
     }
   ],
   "styling": {
