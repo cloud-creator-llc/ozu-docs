@@ -71,3 +71,14 @@ code, kbd, pre, .font-mono { font-family: var(--oz-mono) !important; }
 .dark .prose table { border-collapse: collapse; }
 .dark .prose th { font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oz-text-faint); border-bottom: 1px solid var(--oz-hairline-2); }
 .dark .prose td { border-bottom: 1px solid var(--oz-hairline); color: var(--oz-text-dim); }
+
+/* One ground everywhere: the page, the sidebar foot, the theme's own
+   background token — and no decorative glow behind the content. */
+.dark #background-color, .dark [class*="bg-background-dark"], .dark #sidebar ul[class*="bottom-0"] { background-color: var(--oz-ground) !important; }
+.dark span.pointer-events-none[class*="h-\[64rem\]"], span.pointer-events-none[class*="h-\[64rem\]"] { display: none !important; }
+.dark #sidebar ul[class*="bottom-0"] { border-top: 1px solid var(--oz-hairline) !important; }
+.dark #sidebar ul[class*="bottom-0"] a { color: var(--oz-text-faint); }
+.dark #sidebar ul[class*="bottom-0"] a:hover { color: var(--oz-text); }
+/* The current sidebar item: one quiet surface, one yellow tick, no ring. */
+.dark #sidebar a[class*="border-l"][class*="bg-"] , .dark #sidebar-content a[class*="bg-"] { background: var(--oz-surface) !important; border-left-color: var(--oz-proceed) !important; }
+.dark #sidebar a:focus-visible { outline: none; }

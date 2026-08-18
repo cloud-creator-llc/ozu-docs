@@ -13,7 +13,6 @@
     "strict": false
   },
   "background": {
-    "decoration": "none",
     "color": {
       "light": "#F3F2F0",
       "dark": "#0E1014"
