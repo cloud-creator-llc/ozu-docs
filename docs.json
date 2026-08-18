@@ -58,7 +58,6 @@
         "group": "Concepts",
         "pages": [
           "user/concepts/pipeline-and-nodes",
-          "user/concepts/scene-shot-beat",
           "user/concepts/frames-and-animatics",
           "user/concepts/credits"
         ]
@@ -212,6 +211,10 @@
     {
       "source": "/user/prompt-techniques/music-prompts",
       "destination": "/guide/everywhere-in-ozu"
+    },
+    {
+      "source": "/user/concepts/scene-shot-beat",
+      "destination": "/guide/script-breakdown"
     }
   ],
   "styling": {
