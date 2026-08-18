@@ -30,7 +30,29 @@
     "groups": [
       {
         "group": "Start here",
-        "pages": ["index", "quickstart", "user/getting-started"]
+        "pages": [
+          "index",
+          "quickstart",
+          "user/getting-started"
+        ]
+      },
+      {
+        "group": "The rooms",
+        "pages": [
+          "guide/project-shelf",
+          "guide/everywhere-in-ozu",
+          "guide/writers-room",
+          "guide/recording-booth",
+          "guide/script-breakdown",
+          "guide/director-review-board",
+          "guide/storyboard",
+          "guide/editing-room",
+          "guide/mixing-booth",
+          "guide/export",
+          "guide/reference-board",
+          "guide/settings",
+          "guide/credits-and-providers"
+        ]
       },
       {
         "group": "Concepts",
@@ -40,54 +62,6 @@
           "user/concepts/frames-and-animatics",
           "user/concepts/credits"
         ]
-      },
-      {
-        "group": "Writers' Room",
-        "pages": [
-          "user/script/writing-your-script",
-          "user/script/ozu-consult",
-          "user/script/analysis-results"
-        ]
-      },
-      {
-        "group": "Cast & sets",
-        "pages": [
-          "user/assets/actors-and-wardrobe",
-          "user/assets/props",
-          "user/assets/sets",
-          "user/assets/director-review-board",
-          "user/assets/camera-view",
-          "user/asset-library/organization"
-        ]
-      },
-      {
-        "group": "Storyboard",
-        "pages": [
-          "user/storyboard/generating-frames",
-          "user/storyboard/regenerating-frames",
-          "user/storyboard/reframing-beats"
-        ]
-      },
-      {
-        "group": "Recording Booth",
-        "pages": [
-          "user/audio-and-music/audio-node",
-          "user/audio-and-music/song-node"
-        ]
-      },
-      {
-        "group": "Editing Room",
-        "pages": [
-          "user/timeline/editor-overview",
-          "user/timeline/tracks",
-          "user/timeline/playback-controls",
-          "user/timeline/captions-and-markers",
-          "user/timeline/color-and-effects"
-        ]
-      },
-      {
-        "group": "Export",
-        "pages": ["user/export/export-formats"]
       },
       {
         "group": "Prompt techniques",
@@ -109,7 +83,12 @@
       },
       {
         "group": "About",
-        "pages": ["about/studio", "about/philosophy", "about/how-it-works", "dev/index"]
+        "pages": [
+          "about/studio",
+          "about/philosophy",
+          "about/how-it-works",
+          "dev/index"
+        ]
       }
     ]
   },
@@ -145,5 +124,87 @@
       "canonical": "https://docs.ozu.studio"
     }
   },
-  "description": "Guides for the Ozu iPad creative pipeline — Writers' Room through Export."
+  "description": "Guides for the Ozu iPad creative pipeline — Writers' Room through Export.",
+  "redirects": [
+    {
+      "source": "/user/script/writing-your-script",
+      "destination": "/guide/writers-room"
+    },
+    {
+      "source": "/user/script/ozu-consult",
+      "destination": "/guide/writers-room"
+    },
+    {
+      "source": "/user/script/analysis-results",
+      "destination": "/guide/script-breakdown"
+    },
+    {
+      "source": "/user/assets/actors-and-wardrobe",
+      "destination": "/guide/director-review-board"
+    },
+    {
+      "source": "/user/assets/props",
+      "destination": "/guide/director-review-board"
+    },
+    {
+      "source": "/user/assets/sets",
+      "destination": "/guide/director-review-board"
+    },
+    {
+      "source": "/user/assets/director-review-board",
+      "destination": "/guide/director-review-board"
+    },
+    {
+      "source": "/user/assets/camera-view",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/asset-library/organization",
+      "destination": "/guide/reference-board"
+    },
+    {
+      "source": "/user/storyboard/generating-frames",
+      "destination": "/guide/storyboard"
+    },
+    {
+      "source": "/user/storyboard/regenerating-frames",
+      "destination": "/guide/storyboard"
+    },
+    {
+      "source": "/user/storyboard/reframing-beats",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/audio-and-music/audio-node",
+      "destination": "/guide/recording-booth"
+    },
+    {
+      "source": "/user/audio-and-music/song-node",
+      "destination": "/guide/recording-booth"
+    },
+    {
+      "source": "/user/timeline/editor-overview",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/timeline/tracks",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/timeline/playback-controls",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/timeline/captions-and-markers",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/timeline/color-and-effects",
+      "destination": "/guide/editing-room"
+    },
+    {
+      "source": "/user/export/export-formats",
+      "destination": "/guide/export"
+    }
+  ]
 }
