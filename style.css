@@ -42,16 +42,16 @@ code, kbd, pre, .font-mono { font-family: var(--oz-mono) !important; }
 }
 
 /* Top bar and search: glass on the ground. */
-.dark #navbar, .dark #navbar-transition, .dark header { background: rgba(14,16,20,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--oz-hairline); }
+.dark #navbar, .dark #navbar-transition { background: rgba(14,16,20,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--oz-hairline); }
 .dark #search-bar-entry, .dark [id^="search-bar"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: 999px; color: var(--oz-text-faint); }
 
 /* Cards, callouts, frames: surface fill, hairline stroke, the app's radius. */
-.dark .card, .dark a.card, .dark [class*="Card"], .dark .prose > div[class*="rounded"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
+.dark .card, .dark a.card { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
 .dark .card:hover, .dark a.card:hover { border-color: var(--oz-hairline-2); background: var(--oz-surface-2); }
 .dark .callout, .dark [class*="callout"] { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
-.dark .frame, .dark [class*="frame"] > div, .dark figure { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
+.dark .prose div.relative.rounded-xl.overflow-hidden, .dark figure { background: var(--oz-surface); border: 1px solid var(--oz-hairline); border-radius: var(--oz-radius); }
 .dark figure img, .dark .frame img { border-radius: 8px; }
-.dark figcaption, .dark [class*="frame"] p, .dark .prose figcaption {
+.dark figcaption, .dark .prose figcaption {
   font-family: var(--oz-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--oz-text-faint); text-align: left; padding: 0.4rem 0.2rem 0;
 }
 
