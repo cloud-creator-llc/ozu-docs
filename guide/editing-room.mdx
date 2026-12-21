@@ -40,7 +40,7 @@ The Bin is your project's media library: shots grouped by scene, then Score, SFX
 
 ## 5 · The Inspector
 
-The Inspector shows every setting for the selected clip as a stack of cards. **Generation** is where a still becomes video: resolution, length in seconds, handles (two spare seconds to cut with), the video model and how many versions, then Animate with the price on the button. If a shot comes back flagged by a model's content filter, the card says so, nothing was charged, and it offers Mature mode or arms a retry with the filter off that you send at the price shown.
+The Inspector shows every setting for the selected clip as a stack of cards. **Generation** is where a still becomes video: resolution, length in seconds, handles (two spare seconds to cut with), the video model and how many versions, then Animate with the price on the button. If a shot comes back flagged by a model's content filter, the card says so and what the attempt cost (a refused render is charged like any other: the model runs the job before it decides to say no), and it offers Mature mode or arms a retry with the filter off that you send at the price shown.
 
 **Position & Transform** moves the clip inside the frame (position, scale, rotation) and sets its opacity and blend mode over the layer beneath. **Colour** grades this clip alone (brightness, contrast, saturation, hue, tint); **Global colour** grades the whole film on top and adds grain. Every card has a reset (transform, colour, global colour). Select a dialogue line instead and the Inspector becomes the line editor: rewrite the words, save them as a new version, or generate audio to hear the line in the actor's cast voice for the credits shown.
 
@@ -58,7 +58,7 @@ The other spokes: Edit Image opens the Beat Editor (section 8), Animate opens th
 
 Video is the most expensive thing in Ozu, so it never fires blind. **Default** opens Ozu's shot direction: he summarizes the shot's written direction, takes your notes and rewrites the prompt for the model you chose. Nothing is spent until you tap Animate in that panel. When the shot carries a dialogue line, a short lip-sync reminder appears instead: the voice and the caption are two separate things, and both must sit under this shot for the lips to match.
 
-**Reference** drives the animation from a video instead of words. Upload one, or Record one with the camera: the shot's dialogue plays so you can perform to it, and recording stops itself at the end. Play any take back, retake, or choose Use this take; a card then asks whether to generate now or place it on the timeline first to trim before spending. A shot with a reference shows it as a small picture in the viewer (tap to swap which is big). 3D Set performs the camera move on a virtual stage (section 10). Once a shot has video, Edit Video and Extend open the take editor: pick the take, write the direction, set the seconds to add when extending, and run it for the price shown. The result is a new take in the version hub.
+**Reference** drives the animation from a video instead of words. Upload one, or Record one with the camera: the shot's dialogue plays so you can perform to it, and recording stops itself at the end. Play any take back, retake, or choose Use this take; a card then asks whether to generate now for the price shown or place it on the timeline first to trim before spending. A shot with a reference shows it as a small picture in the viewer (tap to swap which is big). 3D Set performs the camera move on a virtual stage (section 10). Once a shot has video, Edit Video and Extend open the take editor: pick the take, write the direction, set the seconds to add when extending, and run it for the price shown. The result is a new take in the version hub.
 
 ## 8 · The Beat Editor
 
@@ -66,7 +66,7 @@ Edit Image, New shot + and Edit beat… open the Beat Editor full screen: the st
 
 ## 9 · Reframe
 
-**2D** is a crop that never touches the original: drag, pinch and twist the picture inside the frame, or use the scale and rotation sliders, then confirm. **3D** moves the camera inside the shot: Ozu builds depth from the still (show the depth map to see it), one finger orbits the viewport, and you set the lens and tilt. Generate renders the new angle as a new version of the shot.
+**2D** is a crop that never touches the original: drag, pinch and twist the picture inside the frame, or use the scale and rotation sliders, then confirm. **3D** moves the camera inside the shot: Ozu builds depth from the still (show the depth map to see it), one finger orbits the viewport, and you set the lens and tilt. The price pill renders the new angle as a new version of the shot, for the credits it shows.
 
 ## 10 · The 3D virtual set
 
@@ -82,7 +82,7 @@ Then the findings, in cut order, one at a time or as a grid. Each card shows the
 
 The Mixing Booth opens over the sidebar while the cut keeps playing: faders for Dialogue, Score, Video sound and the Master. Full write-up: [Mixing](/guide/mixing-booth). Hold a score or dialogue lane and its own small ring appears: Edit in Booth takes that sound to the [Recording Booth](/guide/recording-booth) on its own tab, and Isolate splits a dialogue take into clean voices and a room bed on this iPad for free (or in the cloud for credits). Edit audio… from the Bin opens the audio editor, where you regenerate a sound from its written direction and use a version on the timeline. Ozu's clapboard opens a chat about the cut; ask for something new for the Bin and he offers music, a spoken line in a character's cast voice, or a sound effect.
 
-One notice at a time shows above the room: if a score, dialogue take or still failed to arrive, the missing-assets notice offers Retry all; a finished continuity run flashes its result until you look; a New Prop banner opens a prop Ozu made for approval. Everything you do to the cut is covered by undo, and nothing here overwrites a version.
+One notice at a time shows above the room: if a score, dialogue take or still failed to arrive, the missing-assets notice offers Retry; a finished continuity run flashes its result until you look; a New Prop banner opens a prop Ozu made for approval. Everything you do to the cut is covered by undo, and nothing here overwrites a version.
 
 ## What happens next
 
