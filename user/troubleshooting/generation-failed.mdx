@@ -42,7 +42,7 @@ A **failed** state means the job started but didn’t return usable output. Comm
 - **Provider issue:** temporary service problem
 - **Safety block:** content flagged (see [Safety Blocks](/user/troubleshooting/safety-blocks/))
 
-For failed states, **retry in that room**. Most transient failures clear on a second attempt. Credits from the failed attempt were released; you won’t be double-charged.
+For failed states, **retry in that room**. Most transient failures clear on a second attempt. If the AI provider billed for the failed attempt, you pay that cost; if it didn’t, your credits come back.
 
 ### Error
 
@@ -66,13 +66,13 @@ If Storyboard or Editing Room errors, the cause is almost always an earlier room
 Credits move through three stages:
 
 1. **Held** when a generation starts (reserved, not spent)
-2. **Settled** (debited) on a successful complete
-3. **Released** (returned) on failure, error, or safety block
+2. **Settled** (debited) at what the AI provider actually billed for the work
+3. **Released** (returned) when the provider billed nothing
 
-You are never charged for a generation that didn’t produce usable output. Balance updates shortly after a release.
+The provider’s bill decides, not whether you got a usable result. An attempt that never reached the model costs nothing. An attempt the model ran, including one its safety filter then refused, costs what the provider billed. The price on the button is an estimate, so the final charge can be more or less.
 
 <Note>
-If you retried three times and none succeeded, you weren’t charged three times; each failed attempt released its hold before the next started.
+Every retry is a new attempt. If the provider bills for three refused attempts, you pay for three, so change the prompt between tries.
 </Note>
 
 ## How to retry
@@ -102,7 +102,7 @@ If a job keeps failing, treat it as a signal. Two failures can be transient. Fiv
 Most failures resolve with a retry or a small prompt adjustment. Contact support if:
 
 - Every generation across your project has been failing for more than thirty minutes
-- Credits were debited but the job is marked failed
+- You were charged for a failed job and don’t see why
 - An error message doesn’t match the patterns above
 - You see repeated errors with no clear upstream cause
 
@@ -128,7 +128,7 @@ Email [support@ozu.studio](mailto:support@ozu.studio). Include your project name
 ## FAQ
 
 **Does a failed generation cost credits?**
-No. Credits are held at the start and released if the job doesn’t complete successfully.
+Only if the AI provider billed for it. If the job never reached the model, or the provider didn’t bill, your credits come back.
 
 **What’s the difference between failed and error?**
 Failed = ran and didn’t succeed; usually retry. Error = couldn’t start; fix the upstream problem first.
@@ -137,7 +137,7 @@ Failed = ran and didn’t succeed; usually retry. Error = couldn’t start; fix 
 Two or three is reasonable for a transient failure. Five in a row means adjust the prompt, check for a safety block, or contact support.
 
 **Can I cancel a running generation?**
-When cancel is available, the job returns to idle and held credits release. Jobs near the end of a long run may finish before cancel registers.
+When cancel is available, the job returns to idle. Work the AI provider has already billed for is still charged; the rest of the held credits come back. Jobs near the end of a long run may finish before cancel registers.
 
 **If my iPad sleeps or I leave the app, does generation survive?**
 Pipeline work continues server-side. When you return, reconnect; you shouldn’t need to reload the whole project for in-flight jobs to heal. Check the room that was running for updated status.

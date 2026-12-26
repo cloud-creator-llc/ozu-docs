@@ -20,7 +20,7 @@ Common reasons you'll see:
 Unlike a failed generation (which you can retry unchanged), a safety block will block again on retry if you don't adjust the prompt. The filter is deterministic; the same input will produce the same block.
 
 <Note>
-**Safety blocks don't cost credits.** Credits are held at the start of generation and released when the model returns a block. No charge lands on your account.
+**A blocked attempt can cost credits.** Many models run the job before their filter says no, and the provider bills for that run. When it does, you pay what it billed. When the provider doesn't bill for the block, your credits come back. Change the prompt before you try again, because each attempt is charged the same way.
 </Note>
 
 ## Why a block happens
@@ -107,7 +107,7 @@ If you find a rephrase that works for a particular Actor or recurring situation,
 Filters work at the word level, not the intent level. "Bare feet" blocks in almost any context. The word, not the scene, triggered it. Rephrase and try again.
 
 **Do safety blocks cost credits?**
-No. Credits are released when a block is returned, the same as any other unsuccessful generation.
+They can. If the AI provider bills for the attempt, you pay that cost. If it doesn't, your credits come back.
 
 **Is there a list of banned words?**
 Providers don't publish their filter lists. The pattern you'll notice with practice: physical descriptors, contact words, weapons, minors, named people, and brand names are the most common triggers.
